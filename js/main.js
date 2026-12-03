@@ -4,6 +4,7 @@
     b.addEventListener('click',function(){
       document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
       document.body.classList.toggle('mobile',b.dataset.bp==='mobile');
+      setTimeout(function(){document.dispatchEvent(new Event('cla:resize'))},60);
     });
   });
   document.getElementById('labels').addEventListener('change',function(e){document.body.classList.toggle('labels',e.target.checked)});
@@ -134,5 +135,36 @@
         if(src&&st) st.src=src.src.replace(/width=\d+&height=\d+/,'width=1280&height=720');
       });
     });
+  });
+})();
+
+/* N3 content-vertical-carousel: list and card carousel stay in step */
+(function(){
+  document.querySelectorAll('[data-vcar]').forEach(function(root){
+    var links=[].slice.call(root.querySelectorAll('[data-vc-i]'));
+    var cards=[].slice.call(root.querySelectorAll('[data-vc-card]'));
+    var track=root.querySelector('[data-vc-track]');
+    var prev=root.querySelector('[data-vc-prev]'),next=root.querySelector('[data-vc-next]');
+    var cnt=root.querySelector('[data-vc-count]');
+    var n=cards.length,cur=0;
+    function go(i){
+      cur=Math.max(0,Math.min(n-1,i));
+      var gap=parseFloat(getComputedStyle(track).columnGap)||0;
+      track.style.transform='translateX('+(-cur*(cards[0].getBoundingClientRect().width+gap))+'px)';
+      cards.forEach(function(c,k){c.classList.toggle('on',k===cur);});
+      links.forEach(function(a,k){if(k===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+      cnt.textContent=(cur+1)+'/'+n;
+      prev.disabled=cur===0;next.disabled=cur===n-1;
+    }
+    links.forEach(function(a,k){
+      a.addEventListener('mouseenter',function(){go(k);});
+      a.addEventListener('focus',function(){go(k);});
+      a.addEventListener('click',function(e){if(a.getAttribute('href')==='#')e.preventDefault();});
+    });
+    prev.addEventListener('click',function(){go(cur-1);});
+    next.addEventListener('click',function(){go(cur+1);});
+    window.addEventListener('resize',function(){go(cur);});
+    document.addEventListener('cla:resize',function(){go(cur);});
+    go(0);
   });
 })();

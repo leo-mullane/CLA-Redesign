@@ -62,7 +62,7 @@ body.cw h1,body.cw h2,body.cw b{font-family:var(--cw-head)}
 .go{position:absolute;left:24px;bottom:18px;font-weight:800;color:var(--cw-navy);transition:transform .15s}
 a:hover .go{transform:translateX(6px);color:var(--cw-coral)}
 
-.cw-feature{display:grid;grid-template-columns:1.3fr 1fr;gap:18px}
+.cw-feature{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
 .cw-feature a:first-child{background:var(--cw-navy);border-color:var(--cw-navy)}
 .cw-feature a:first-child b{color:#fff;font-size:28px}
 .cw-feature a:first-child .d{color:#dfe4ee}
