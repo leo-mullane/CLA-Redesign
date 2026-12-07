@@ -1,111 +1,642 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CLA Global redesign prototype · ClerksWell</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<title>CLA Global website redesign: component mapping</title>
+<meta name="description" content="How each component on claglobal.com maps to a component in the CLA design system.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/clerkswell.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body class="cw">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16 16l5.5 5.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></g></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></g></symbol>
-    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></symbol>
-    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h3v16H7zM14 4h3v16h-3z" fill="currentColor"/></symbol>
-    <symbol id="i-in" viewBox="0 0 24 24"><path d="M5 9h3v10H5zM6.5 4.5a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10 9h2.9v1.4c.5-.9 1.6-1.6 3.1-1.6 3 0 3.6 1.9 3.6 4.5V19h-3v-5c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V19h-3z" fill="currentColor"/></symbol>
-    <symbol id="i-yt" viewBox="0 0 24 24"><path d="M21 8.2c-.2-1.3-1-2.2-2.3-2.4C16.8 5.5 12 5.5 12 5.5s-4.8 0-6.7.3C4 6 3.2 6.9 3 8.2 2.8 9.5 2.8 12 2.8 12s0 2.5.2 3.8c.2 1.3 1 2.2 2.3 2.4 1.9.3 6.7.3 6.7.3s4.8 0 6.7-.3c1.3-.2 2.1-1.1 2.3-2.4.2-1.3.2-3.8.2-3.8s0-2.5-.2-3.8zM10.2 15V9l5 3z" fill="currentColor"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4h4.6l3.9 5.4L17.2 4H20l-6.2 7.1L20.5 20h-4.6l-4.3-5.9L6.3 20H3.5l6.8-7.7z" fill="currentColor"/></symbol>
-    <symbol id="i-logo" viewBox="0 0 148.35 47.4"><g fill="currentColor"><path d="M165.96,33.942a11.2,11.2,0,0,1,7.645,2.606l-1.853,2.781a8.857,8.857,0,0,0-5.474-1.97c-4.6,0-7.066,3.185-7.066,7.066,0,4.46,3.041,7.356,6.892,7.356a7.74,7.74,0,0,0,5.154-2.143v-2.4H168.1V44.019h6.516V54.85h-3.186v-.984c0-.433.029-.869.029-.869H171.4a8.718,8.718,0,0,1-5.966,2.2c-5.416,0-10.079-4.2-10.079-10.656a10.372,10.372,0,0,1,10.6-10.6" transform="translate(-94.799 -20.711)"/><path d="M213.376,34.834h3.649V50.241c0,1.621.55,2.027,1.505,2.027.29,0,.551-.029.551-.029v3.215a8.515,8.515,0,0,1-1.159.086c-2.027,0-4.546-.521-4.546-4.749Z" transform="translate(-130.199 -21.256)"/><path d="M240.277,48.8c4.518,0,8.138,3.214,8.138,7.732,0,4.546-3.62,7.732-8.109,7.732-4.517,0-8.138-3.186-8.138-7.732,0-4.518,3.621-7.732,8.109-7.732m.029,12.336a4.609,4.609,0,1,0-4.4-4.6,4.39,4.39,0,0,0,4.4,4.6" transform="translate(-141.666 -29.779)"/><path d="M281.418,34.834H285.1v6.342c0,.724-.057,1.245-.057,1.245h.057a5.2,5.2,0,0,1,4.432-2.143c4,0,6.544,3.156,6.544,7.732,0,4.692-2.867,7.732-6.776,7.732a5.212,5.212,0,0,1-4.4-2.2h-.058a8.542,8.542,0,0,1,.058,1.014v.839h-3.476Zm7.24,17.81c2.027,0,3.706-1.65,3.706-4.575,0-2.809-1.506-4.634-3.677-4.634-1.911,0-3.706,1.39-3.706,4.662,0,2.288,1.216,4.547,3.677,4.547" transform="translate(-171.718 -21.256)"/><path d="M332.357,54.65h.491v-.2c0-1.94-1.215-2.607-2.837-2.607a7.909,7.909,0,0,0-4.055,1.419l-1.39-2.634a9.964,9.964,0,0,1,5.792-1.825c3.881,0,6.139,2.143,6.139,5.879v9.238h-3.387V62.7a9.56,9.56,0,0,1,.057-1.044h-.057a4.781,4.781,0,0,1-4.489,2.607c-2.636,0-5.01-1.65-5.01-4.6,0-4.691,6.342-5.01,8.747-5.01m-2.81,6.748c1.941,0,3.33-2.086,3.33-3.88v-.348h-.637c-1.882,0-4.923.26-4.923,2.316a1.97,1.97,0,0,0,2.23,1.912" transform="translate(-197.463 -29.777)"/><path d="M365.952,34.834H369.6V50.241c0,1.621.55,2.027,1.505,2.027.29,0,.551-.029.551-.029v3.215a8.515,8.515,0,0,1-1.159.086c-2.027,0-4.546-.521-4.546-4.749Z" transform="translate(-223.299 -21.256)"/><path d="M31.943,0A23.565,23.565,0,0,0,21.524,2.415a16.091,16.091,0,0,1,4.028-.5A15.674,15.674,0,0,1,35.68,5.741l-.206.175-2.3,1.945L33.006,8a12.2,12.2,0,0,0-7.453-2.608,11.665,11.665,0,0,0-8.513,3.521,11.615,11.615,0,0,0-3.53,8.5,11.668,11.668,0,0,0,3.53,8.533A11.82,11.82,0,0,0,26.8,29.406V13.243l.2-.172,2.942-2.484.315-.267V28.492a14.4,14.4,0,0,0,3.727-2.438l.151-.134,1.2,1.424.856,1.013.163.193a17.467,17.467,0,0,1-6.1,3.614v3.227h6.637l7.748-20.614,3.436.025L54.3,31.576A23.666,23.666,0,0,0,55.643,23.7V23.7A23.7,23.7,0,0,0,31.943,0" transform="translate(-8.243 0)"/><path d="M18.552,54.162c-.407.033-.824.05-1.243.05A15.006,15.006,0,0,1,6.34,49.681,15.005,15.005,0,0,1,1.81,38.712,16.08,16.08,0,0,1,2.259,34.9,23.582,23.582,0,0,0,0,45v0A23.7,23.7,0,0,0,23.7,68.7c.148,0,.295-.005.442-.01L27.35,60.15h-8.8Z" transform="translate(0 -21.298)"/><path d="M91.626,58.175,89.07,51.131l-2.542,7.01-1.662,4.511.02.008-.815,2.2-.649,1.727H94.685l-1.351-3.719Z" transform="translate(-50.903 -31.2)"/><path d="M72.277,107.782a23.67,23.67,0,0,0,13.732-8.117H75.323Z" transform="translate(-44.103 -60.815)"/></g></symbol>
-    <symbol id="i-mark" viewBox="0 0 48 48"><g fill="currentColor"><path d="M31.943,0A23.565,23.565,0,0,0,21.524,2.415a16.091,16.091,0,0,1,4.028-.5A15.674,15.674,0,0,1,35.68,5.741l-.206.175-2.3,1.945L33.006,8a12.2,12.2,0,0,0-7.453-2.608,11.665,11.665,0,0,0-8.513,3.521,11.615,11.615,0,0,0-3.53,8.5,11.668,11.668,0,0,0,3.53,8.533A11.82,11.82,0,0,0,26.8,29.406V13.243l.2-.172,2.942-2.484.315-.267V28.492a14.4,14.4,0,0,0,3.727-2.438l.151-.134,1.2,1.424.856,1.013.163.193a17.467,17.467,0,0,1-6.1,3.614v3.227h6.637l7.748-20.614,3.436.025L54.3,31.576A23.666,23.666,0,0,0,55.643,23.7V23.7A23.7,23.7,0,0,0,31.943,0" transform="translate(-8.243 0)"/><path d="M18.552,54.162c-.407.033-.824.05-1.243.05A15.006,15.006,0,0,1,6.34,49.681,15.005,15.005,0,0,1,1.81,38.712,16.08,16.08,0,0,1,2.259,34.9,23.582,23.582,0,0,0,0,45v0A23.7,23.7,0,0,0,23.7,68.7c.148,0,.295-.005.442-.01L27.35,60.15h-8.8Z" transform="translate(0 -21.298)"/><path d="M91.626,58.175,89.07,51.131l-2.542,7.01-1.662,4.511.02.008-.815,2.2-.649,1.727H94.685l-1.351-3.719Z" transform="translate(-50.903 -31.2)"/><path d="M72.277,107.782a23.67,23.67,0,0,0,13.732-8.117H75.323Z" transform="translate(-44.103 -60.815)"/></g></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 7l9 6 9-6"/></g></symbol><symbol id="i-print" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></g></symbol><symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></g></symbol><symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.5V11H7v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol></defs>
-</svg>
-
-<header class="cw-top">
-  <div class="cw-wrap cw-top-in">
-    <a class="cw-logo" href="index.html"><img src="img/clerkswell-logo.png" alt="ClerksWell" width="132" height="72"></a>
-    <nav aria-label="Prototype"><a href="#layouts">Page layouts</a><a href="components.html">Components</a><a href="furniture.html">Page furniture</a><a href="#notes">Notes</a></nav>
+<body class="annos-on">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-logo" viewBox="0 0 148.35 47.4"><g fill="currentColor"><path d="M165.96,33.942a11.2,11.2,0,0,1,7.645,2.606l-1.853,2.781a8.857,8.857,0,0,0-5.474-1.97c-4.6,0-7.066,3.185-7.066,7.066,0,4.46,3.041,7.356,6.892,7.356a7.74,7.74,0,0,0,5.154-2.143v-2.4H168.1V44.019h6.516V54.85h-3.186v-.984c0-.433.029-.869.029-.869H171.4a8.718,8.718,0,0,1-5.966,2.2c-5.416,0-10.079-4.2-10.079-10.656a10.372,10.372,0,0,1,10.6-10.6" transform="translate(-94.799 -20.711)"/><path d="M213.376,34.834h3.649V50.241c0,1.621.55,2.027,1.505,2.027.29,0,.551-.029.551-.029v3.215a8.515,8.515,0,0,1-1.159.086c-2.027,0-4.546-.521-4.546-4.749Z" transform="translate(-130.199 -21.256)"/><path d="M240.277,48.8c4.518,0,8.138,3.214,8.138,7.732,0,4.546-3.62,7.732-8.109,7.732-4.517,0-8.138-3.186-8.138-7.732,0-4.518,3.621-7.732,8.109-7.732m.029,12.336a4.609,4.609,0,1,0-4.4-4.6,4.39,4.39,0,0,0,4.4,4.6" transform="translate(-141.666 -29.779)"/><path d="M281.418,34.834H285.1v6.342c0,.724-.057,1.245-.057,1.245h.057a5.2,5.2,0,0,1,4.432-2.143c4,0,6.544,3.156,6.544,7.732,0,4.692-2.867,7.732-6.776,7.732a5.212,5.212,0,0,1-4.4-2.2h-.058a8.542,8.542,0,0,1,.058,1.014v.839h-3.476Zm7.24,17.81c2.027,0,3.706-1.65,3.706-4.575,0-2.809-1.506-4.634-3.677-4.634-1.911,0-3.706,1.39-3.706,4.662,0,2.288,1.216,4.547,3.677,4.547" transform="translate(-171.718 -21.256)"/><path d="M332.357,54.65h.491v-.2c0-1.94-1.215-2.607-2.837-2.607a7.909,7.909,0,0,0-4.055,1.419l-1.39-2.634a9.964,9.964,0,0,1,5.792-1.825c3.881,0,6.139,2.143,6.139,5.879v9.238h-3.387V62.7a9.56,9.56,0,0,1,.057-1.044h-.057a4.781,4.781,0,0,1-4.489,2.607c-2.636,0-5.01-1.65-5.01-4.6,0-4.691,6.342-5.01,8.747-5.01m-2.81,6.748c1.941,0,3.33-2.086,3.33-3.88v-.348h-.637c-1.882,0-4.923.26-4.923,2.316a1.97,1.97,0,0,0,2.23,1.912" transform="translate(-197.463 -29.777)"/><path d="M365.952,34.834H369.6V50.241c0,1.621.55,2.027,1.505,2.027.29,0,.551-.029.551-.029v3.215a8.515,8.515,0,0,1-1.159.086c-2.027,0-4.546-.521-4.546-4.749Z" transform="translate(-223.299 -21.256)"/><path d="M31.943,0A23.565,23.565,0,0,0,21.524,2.415a16.091,16.091,0,0,1,4.028-.5A15.674,15.674,0,0,1,35.68,5.741l-.206.175-2.3,1.945L33.006,8a12.2,12.2,0,0,0-7.453-2.608,11.665,11.665,0,0,0-8.513,3.521,11.615,11.615,0,0,0-3.53,8.5,11.668,11.668,0,0,0,3.53,8.533A11.82,11.82,0,0,0,26.8,29.406V13.243l.2-.172,2.942-2.484.315-.267V28.492a14.4,14.4,0,0,0,3.727-2.438l.151-.134,1.2,1.424.856,1.013.163.193a17.467,17.467,0,0,1-6.1,3.614v3.227h6.637l7.748-20.614,3.436.025L54.3,31.576A23.666,23.666,0,0,0,55.643,23.7V23.7A23.7,23.7,0,0,0,31.943,0" transform="translate(-8.243 0)"/><path d="M18.552,54.162c-.407.033-.824.05-1.243.05A15.006,15.006,0,0,1,6.34,49.681,15.005,15.005,0,0,1,1.81,38.712,16.08,16.08,0,0,1,2.259,34.9,23.582,23.582,0,0,0,0,45v0A23.7,23.7,0,0,0,23.7,68.7c.148,0,.295-.005.442-.01L27.35,60.15h-8.8Z" transform="translate(0 -21.298)"/><path d="M91.626,58.175,89.07,51.131l-2.542,7.01-1.662,4.511.02.008-.815,2.2-.649,1.727H94.685l-1.351-3.719Z" transform="translate(-50.903 -31.2)"/><path d="M72.277,107.782a23.67,23.67,0,0,0,13.732-8.117H75.323Z" transform="translate(-44.103 -60.815)"/></g></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="#overview" aria-label="Overview"><img src="img/clerkswell-logo.png" alt="ClerksWell" width="110" height="60"></a>
+  <div class="ttl"><b>Website redesign: component mapping</b><span>Prepared for <svg class="cla" viewBox="0 0 148.35 47.4" role="img" aria-label="CLA Global"><use href="#i-logo"/></svg></span></div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="What to show">
+      <button type="button" data-view="a" aria-pressed="false" title="Show today’s version only (1)">Today</button>
+      <button type="button" data-view="ab" aria-pressed="true" title="Show both (2)">Compare</button>
+      <button type="button" data-view="b" aria-pressed="false" title="Show the proposed version only (3)">Proposed</button>
+    </div>
+    <div class="seg lay" role="group" aria-label="Compare layout">
+      <button type="button" data-layout="side" aria-pressed="true" title="Side by side"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="8" height="14" rx="1"/><rect x="11" y="1" width="8" height="14" rx="1"/></svg><span class="sr">Side by side</span></button>
+      <button type="button" data-layout="stack" aria-pressed="false" title="One above the other"><svg viewBox="0 0 20 16" aria-hidden="true"><rect x="1" y="1" width="18" height="6" rx="1"/><rect x="1" y="9" width="18" height="6" rx="1"/></svg><span class="sr">One above the other</span></button>
+    </div>
+    <button type="button" class="atog" data-annos aria-pressed="true" title="Show or hide the design notes (A)"><span class="sw" aria-hidden="true"></span>Annotations</button>
+    <button type="button" class="menu" data-menu aria-expanded="false" aria-controls="side">Components</button>
   </div>
 </header>
-
-<section class="cw-hero">
-  <div class="cw-wrap cw-hero-in">
-    <div>
-      <p class="cw-kicker">Website redesign prototype<span>.</span></p>
-      <h1>CLA Global, redesigned with the new design system</h1>
-      <p class="cw-lede">An interactive prototype of every claglobal.com page layout, component and piece of page furniture, rebuilt in CLA’s Connect design system and ready to review on desktop and mobile.</p>
-      <div class="cw-ctas"><a class="cw-btn" href="home.html">Start with the homepage</a><a class="cw-btn ghost" href="components.html">See every component</a></div>
-    </div>
-    <div class="cw-client">
-      <span class="cw-label">Prepared for</span>
-      <div class="cw-claflag"><svg viewBox="0 0 148.35 47.4" role="img" aria-label="CLA Global"><use href="#i-logo"/></svg></div>
-      <dl><div><dt>Prepared by</dt><dd>ClerksWell</dd></div></dl>
-    </div>
+<div class="layout">
+  <aside class="side" id="side" aria-label="Components">
+    <a class="ov" href="#overview" data-nav="overview">Overview</a>
+    <a class="ov dec" href="#decisions" data-nav="decisions">Decisions and assumptions <span class="cnt">9</span></a>
+    <label class="filter"><span class="sr">Filter components</span><input type="search" placeholder="Filter components" data-filter></label>
+    <ul class="nav"><li class="grp"><p>Page furniture</p><ul><li><a href="#f1" data-nav="f1"><span class="code">F1</span><span class="nm">Header</span><span class="qd" title="Decision needed" aria-label="Decision needed"></span></a></li><li><a href="#f2" data-nav="f2"><span class="code">F2</span><span class="nm">Mobile navigation</span><span class="qd" title="Decision needed" aria-label="Decision needed"></span></a></li><li><a href="#f3" data-nav="f3"><span class="code">F3</span><span class="nm">Footer</span><span class="qd" title="Decision needed" aria-label="Decision needed"></span></a></li><li><a href="#f4" data-nav="f4"><span class="code">F4</span><span class="nm">Breadcrumb</span></a></li><li><a href="#f5" data-nav="f5"><span class="code">F5</span><span class="nm">Cookie consent</span></a></li></ul></li><li class="grp"><p>Heroes and page headers</p><ul><li><a href="#c1" data-nav="c1"><span class="code">C1</span><span class="nm">Video hero</span><span class="qd" title="Decision needed" aria-label="Decision needed"></span></a></li><li><a href="#c2" data-nav="c2"><span class="code">C2</span><span class="nm">Image banner</span><span class="qd" title="Decision needed" aria-label="Decision needed"></span></a></li><li><a href="#c3" data-nav="c3"><span class="code">C3</span><span class="nm">Page title band</span></a></li><li><a href="#c4" data-nav="c4"><span class="code">C4</span><span class="nm">Listing header</span></a></li><li><a href="#c5" data-nav="c5"><span class="code">C5</span><span class="nm">Article hero</span><span class="qd" title="Decision needed" aria-label="Decision needed"></span></a></li><li><a href="#c6" data-nav="c6"><span class="code">C6</span><span class="nm">Profile hero</span><span class="qd" title="Decision needed" aria-label="Decision needed"></span></a></li><li><a href="#c7" data-nav="c7"><span class="code">C7</span><span class="nm">Campaign hero</span></a></li></ul></li><li class="grp"><p>Content blocks</p><ul><li><a href="#c8" data-nav="c8"><span class="code">C8</span><span class="nm">Intro and call-to-action blocks</span></a></li><li><a href="#c9" data-nav="c9"><span class="code">C9</span><span class="nm">Feature trio</span></a></li><li><a href="#c10" data-nav="c10"><span class="code">C10</span><span class="nm">Full-width image and text</span></a></li><li><a href="#c11" data-nav="c11"><span class="code">C11</span><span class="nm">Split content (image or video)</span></a></li><li><a href="#c12" data-nav="c12"><span class="code">C12</span><span class="nm">Stats counter</span></a></li><li><a href="#c13" data-nav="c13"><span class="code">C13</span><span class="nm">Three-card row</span></a></li><li><a href="#c14" data-nav="c14"><span class="code">C14</span><span class="nm">Quote</span></a></li><li><a href="#c15" data-nav="c15"><span class="code">C15</span><span class="nm">Rich text</span></a></li><li><a href="#c16" data-nav="c16"><span class="code">C16</span><span class="nm">Buttons</span></a></li></ul></li><li class="grp"><p>Listings and cards</p><ul><li><a href="#c17" data-nav="c17"><span class="code">C17</span><span class="nm">Insight and case study carousel</span></a></li><li><a href="#c18" data-nav="c18"><span class="code">C18</span><span class="nm">Latest insights strip</span></a></li><li><a href="#c19" data-nav="c19"><span class="code">C19</span><span class="nm">Featured insights band</span></a></li><li><a href="#c20" data-nav="c20"><span class="code">C20</span><span class="nm">Article grid and pagination</span></a></li><li><a href="#c21" data-nav="c21"><span class="code">C21</span><span class="nm">Firm directory</span></a></li></ul></li><li class="grp"><p>People and firms</p><ul><li><a href="#c22" data-nav="c22"><span class="code">C22</span><span class="nm">Services icon grid</span></a></li><li><a href="#c23" data-nav="c23"><span class="code">C23</span><span class="nm">Firm contacts</span></a></li><li><a href="#c24" data-nav="c24"><span class="code">C24</span><span class="nm">Team grid</span></a></li><li><a href="#c25" data-nav="c25"><span class="code">C25</span><span class="nm">Specialist contacts</span></a></li><li><a href="#c26" data-nav="c26"><span class="code">C26</span><span class="nm">Profile sidebar</span></a></li></ul></li><li class="grp"><p>Search, forms and campaign</p><ul><li><a href="#c27" data-nav="c27"><span class="code">C27</span><span class="nm">Search results</span></a></li><li><a href="#c28" data-nav="c28"><span class="code">C28</span><span class="nm">Forms (HubSpot)</span></a></li><li><a href="#c29" data-nav="c29"><span class="code">C29</span><span class="nm">Campaign video carousel</span></a></li></ul></li><li class="grp new"><p>New feature headers</p><ul><li><a href="#n1" data-nav="n1"><span class="code">N1</span><span class="nm">Circle feature header</span></a></li><li><a href="#n2" data-nav="n2"><span class="code">N2</span><span class="nm">Angled panel feature</span></a></li><li><a href="#n3" data-nav="n3"><span class="code">N3</span><span class="nm">Services carousel</span></a></li></ul></li></ul>
+  </aside>
+  <main id="main" tabindex="-1">
+    <section class="overview" id="overview" data-comp aria-labelledby="ov-h">
+      <div class="hero">
+        <p class="kicker">CLA Global <span aria-hidden="true">·</span> Website redesign</p>
+        <h1 id="ov-h">Component mapping</h1>
+        <p class="lede">What our estimate for the CLA Global website redesign currently covers: each component on claglobal.com today, beside the component from the CLA design system in Figma that we propose using in its place.</p>
+        <div class="how">
+          <div><b>34</b><span>components on claglobal.com today</span></div>
+          <div><b>3</b><span>new feature headers from the Figma designs</span></div>
+          <a href="#decisions"><b>9</b><span>questions for you to decide</span></a>
+        </div>
+      </div>
+      <div class="intro">
+        <h2>Our approach</h2>
+        <ul class="appr"><li>This is mainly a visual facelift, not a functional redevelopment. Existing CLA Global functionality is kept wherever possible.</li><li>Components take the design system’s styling without bringing in functionality the site doesn’t have today.</li><li>Where the proposal differs from the design system, the annotations explain why.</li><li>Where a design decision is needed, we show the options so you can choose.</li></ul>
+        <h2>How to use this page</h2>
+        <p>Choose a component below, or from the list, to compare today’s version with the proposed one. Use <b>Today</b>, <b>Compare</b> and <b>Proposed</b> at the top to switch views, and click any image to see it full size. The arrow keys move between components.</p>
+        <p><b>Annotations</b> at the top shows or hides our design notes. With them on, each component lists what changes, what’s kept, what’s left out and the options, and numbered markers on the images show where each note applies. Questions we need you to answer are flagged <span class="qd inline" aria-hidden="true"></span> in the list and collected under <a href="#decisions">Decisions and assumptions</a>.</p>
+        <div class="key"><span class="t-change">Change</span><span class="t-keep">Kept</span><span class="t-out">Not included</span><span class="t-option">Option</span><span class="t-combine">Combination</span><span class="t-ask">Question for Dal</span></div>
+        <p class="small">The design system images come straight from Figma, so they show its placeholder text and grey checkerboard images rather than CLA Global content. In the new feature headers, the people were cut out from existing CLA Global campaign film stills and photos; for the live site these would be properly prepared images.</p>
+      </div>
+      <section class="ogroup"><h3>Page furniture</h3><p>Header, footer and the other elements that appear on every page.</p><ul class="cards"><li><a href="#f1"><span class="th"><img src="img/thumbs/f1.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">F1</span><b>Header</b><span class="mod">nav (styling only)</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#f2"><span class="th"><img src="img/thumbs/f2.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">F2</span><b>Mobile navigation</b><span class="mod">nav</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#f3"><span class="th"><img src="img/thumbs/f3.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">F3</span><b>Footer</b><span class="mod">footer (default)</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#f4"><span class="th"><img src="img/thumbs/f4.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">F4</span><b>Breadcrumb</b><span class="mod">Restyled (not in the design system)</span><span class="status s-retained">Kept, restyled</span></span></a></li><li><a href="#f5"><span class="th"><img src="img/thumbs/f5.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">F5</span><b>Cookie consent</b><span class="mod">Restyled (not in the design system)</span><span class="status s-retained">Kept, restyled</span></span></a></li></ul></section><section class="ogroup"><h3>Heroes and page headers</h3><p>The first section of each page.</p><ul class="cards"><li><a href="#c1"><span class="th"><img src="img/thumbs/c1.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C1</span><b>Video hero</b><span class="mod">Bespoke (inspired by hero-video-background and promo-banner)</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#c2"><span class="th"><img src="img/thumbs/c2.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C2</span><b>Image banner</b><span class="mod">hero-simple (full-bleed media, navy overlay)</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#c3"><span class="th"><img src="img/thumbs/c3.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C3</span><b>Page title band</b><span class="mod">promo-banner (One Digital)</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#c4"><span class="th"><img src="img/thumbs/c4.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C4</span><b>Listing header</b><span class="mod">promo-banner (One Digital)</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#c5"><span class="th"><img src="img/thumbs/c5.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C5</span><b>Article hero</b><span class="mod">content-primary-feature-detail</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#c6"><span class="th"><img src="img/thumbs/c6.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C6</span><b>Profile hero</b><span class="mod">content-primary-feature-detail (person, upper section only)</span><span class="status s-remove">Could be removed</span></span></a></li><li><a href="#c7"><span class="th"><img src="img/thumbs/c7.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C7</span><b>Campaign hero</b><span class="mod">Bespoke (restyled)</span><span class="status s-bespoke">Bespoke, kept</span></span></a></li></ul></section><section class="ogroup"><h3>Content blocks</h3><p>The building blocks used to put pages together.</p><ul class="cards"><li><a href="#c8"><span class="th"><img src="img/thumbs/c8.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C8</span><b>Intro and call-to-action blocks</b><span class="mod">promo-banner (One Connect Detail / One Digital Detail)</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#c9"><span class="th"><img src="img/thumbs/c9.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C9</span><b>Feature trio</b><span class="mod">content-multi-feature (Connect 3 / Digital 3)</span><span class="status s-revised">Mapping revised</span></span></a></li><li><a href="#c10"><span class="th"><img src="img/thumbs/c10.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C10</span><b>Full-width image and text</b><span class="mod">content-featured-single</span><span class="status s-retained">Kept, restyled</span></span></a></li><li><a href="#c11"><span class="th"><img src="img/thumbs/c11.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C11</span><b>Split content (image or video)</b><span class="mod">content-featured-single, content-video</span><span class="status s-retained">Kept, restyled</span></span></a></li><li><a href="#c12"><span class="th"><img src="img/thumbs/c12.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C12</span><b>Stats counter</b><span class="mod">Existing component, restyled (typography from content-stats)</span><span class="status s-retained">Kept, restyled</span></span></a></li><li><a href="#c13"><span class="th"><img src="img/thumbs/c13.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C13</span><b>Three-card row</b><span class="mod">content-stats, quick-links</span></span></a></li><li><a href="#c14"><span class="th"><img src="img/thumbs/c14.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C14</span><b>Quote</b><span class="mod">content-quote</span></span></a></li><li><a href="#c15"><span class="th"><img src="img/thumbs/c15.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C15</span><b>Rich text</b><span class="mod">content-richtext</span></span></a></li><li><a href="#c16"><span class="th"><img src="img/thumbs/c16.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C16</span><b>Buttons</b><span class="mod">button</span></span></a></li></ul></section><section class="ogroup"><h3>Listings and cards</h3><p>How insights, news and firms are listed.</p><ul class="cards"><li><a href="#c17"><span class="th"><img src="img/thumbs/c17.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C17</span><b>Insight and case study carousel</b><span class="mod">carousel-row</span></span></a></li><li><a href="#c18"><span class="th"><img src="img/thumbs/c18.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C18</span><b>Latest insights strip</b><span class="mod">content-row-small</span></span></a></li><li><a href="#c19"><span class="th"><img src="img/thumbs/c19.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C19</span><b>Featured insights band</b><span class="mod">card-showcase</span></span></a></li><li><a href="#c20"><span class="th"><img src="img/thumbs/c20.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C20</span><b>Article grid and pagination</b><span class="mod">listing-mosaic</span></span></a></li><li><a href="#c21"><span class="th"><img src="img/thumbs/c21.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C21</span><b>Firm directory</b><span class="mod">listing-location</span></span></a></li></ul></section><section class="ogroup"><h3>People and firms</h3><p>Contacts, teams and member firm content.</p><ul class="cards"><li><a href="#c22"><span class="th"><img src="img/thumbs/c22.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C22</span><b>Services icon grid</b><span class="mod">content-grid-with-image</span></span></a></li><li><a href="#c23"><span class="th"><img src="img/thumbs/c23.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C23</span><b>Firm contacts</b><span class="mod">card-people</span></span></a></li><li><a href="#c24"><span class="th"><img src="img/thumbs/c24.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C24</span><b>Team grid</b><span class="mod">listing-leadership, team-row</span></span></a></li><li><a href="#c25"><span class="th"><img src="img/thumbs/c25.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C25</span><b>Specialist contacts</b><span class="mod">card-people</span></span></a></li><li><a href="#c26"><span class="th"><img src="img/thumbs/c26.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C26</span><b>Profile sidebar</b><span class="mod">content-primary-feature-detail</span><span class="status s-remove">Could be removed</span></span></a></li></ul></section><section class="ogroup"><h3>Search, forms and campaign</h3><ul class="cards"><li><a href="#c27"><span class="th"><img src="img/thumbs/c27.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C27</span><b>Search results</b><span class="mod">listing-search</span></span></a></li><li><a href="#c28"><span class="th"><img src="img/thumbs/c28.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C28</span><b>Forms (HubSpot)</b><span class="mod">form</span></span></a></li><li><a href="#c29"><span class="th"><img src="img/thumbs/c29.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">C29</span><b>Campaign video carousel</b><span class="mod">Current layout, restyled</span></span></a></li></ul></section><section class="ogroup new"><h3>New feature headers</h3><p>Header-style modules from the Figma homepage designs that have no equivalent on claglobal.com today. Each is shown in Figma and again with CLA Global’s own wording and photography.</p><ul class="cards"><li><a href="#n1"><span class="th"><img src="img/thumbs/n1.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">N1</span><b>Circle feature header</b><span class="mod">content-primary-feature (circle)</span></span></a></li><li><a href="#n2"><span class="th"><img src="img/thumbs/n2.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">N2</span><b>Angled panel feature</b><span class="mod">content-primary-feature (angled panel)</span></span></a></li><li><a href="#n3"><span class="th"><img src="img/thumbs/n3.jpg" alt="" width="640" height="360" loading="lazy"></span>
+      <span class="ct"><span class="code">N3</span><b>Services carousel</b><span class="mod">content-vertical-carousel</span></span></a></li></ul></section>
+      <div class="ask"><h2>Anything else?</h2><p>The components above are what the estimate covers. Are there other components in the Figma designs that you would like included? If so, let us know which and we will update the estimate to suit.</p></div>
+    </section>
+    <section class="comp" id="f1" data-comp aria-labelledby="f1-h">
+  <header class="chead">
+    <p class="crumb">Page furniture <span aria-hidden="true">·</span> 1 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="f1-h"><span class="code">F1</span>Header</h2>
+    <p class="note">Keeps today’s dropdown navigation, restyled using the individual blocks from the design system’s menu panels. The mega navigation itself isn’t proposed.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Every page</dd></div><div><dt>Design system</dt><dd>nav (styling only)</dd></div></dl>
+    <div class="askbox"><b>Decision needed</b><ul><li>Should the Members Hub login stay a prominent button, or become a small icon as in the design system?</li><li>Is it acceptable to keep conventional dropdown navigation rather than introduce mega navigation?</li><li>Can the high-contrast toggle be left out?</li></ul></div>
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-change" data-note="f1-1"><span class="num">1</span><span class="tag">Change</span><span class="tx">Conventional dropdown menus are kept. Each dropdown is styled with the blocks from the design system’s menu panel: the section heading, link groups and ‘view all’ link.</span></li><li class="t-out" data-note="f1-2"><span class="num">2</span><span class="tag">Not included</span><span class="tx">Mega navigation. It would be new functionality that hasn’t been requested or specified, so the full-width panel with its left-hand section list isn’t proposed.</span></li><li class="t-out" data-note="f1-3"><span class="num">3</span><span class="tag">Not included</span><span class="tx">The extra desktop burger menu beside the logo.</span></li><li class="t-out" data-note="f1-4"><span class="num">4</span><span class="tag">Not included</span><span class="tx">The high-contrast toggle.</span></li><li class="t-keep" data-note="f1-5"><span class="num">5</span><span class="tag">Kept</span><span class="tx">Search keeps using the existing search page.</span></li><li class="t-ask" data-note="f1-6"><span class="num">6</span><span class="tag">Question for Dal</span><span class="tx">Should the Members Hub login stay a prominent button, or become a small icon as in the design system?</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/f1.jpg" data-w="1400" data-h="127" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/f1.jpg" width="1400" height="127" alt="Today on claglobal.com" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:62.0%;top:24.0%" data-pin="f1-5" aria-hidden="true">5</span><span class="pin t-ask" style="left:72.0%;top:24.0%" data-pin="f1-6" aria-hidden="true">6</span></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/f1-79.jpg" data-w="1180" data-h="107" aria-label="Enlarge: nav: the top bar styling"><img src="img/proposed/f1-79.jpg" width="1180" height="107" alt="Proposed: design system (Figma): nav: the top bar styling" loading="lazy" decoding="async"></button><span class="pin t-out" style="left:9.0%;top:55.0%" data-pin="f1-3" aria-hidden="true">3</span><span class="pin t-out" style="left:3.0%;top:13.0%" data-pin="f1-4" aria-hidden="true">4</span></div><figcaption>nav: the top bar styling</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/f1-80.jpg" data-w="1050" data-h="511" aria-label="Enlarge: Menu panel: shown for its blocks and styling, not as a mega navigation"><img src="img/proposed/f1-80.jpg" width="1050" height="511" alt="Proposed: design system (Figma): Menu panel: shown for its blocks and styling, not as a mega navigation" loading="lazy" decoding="async"></button><span class="pin t-change" style="left:57.0%;top:28.0%" data-pin="f1-1" aria-hidden="true">1</span><span class="pin t-change" style="left:66.0%;top:45.0%" data-pin="f1-1" aria-hidden="true">1</span><span class="pin t-out" style="left:14.0%;top:55.0%" data-pin="f1-2" aria-hidden="true">2</span></div><figcaption>Menu panel: shown for its blocks and styling, not as a mega navigation</figcaption></figure></div>
   </div>
-  <div class="cw-wrap"><ul class="cw-stats">
-    <li><b>13</b><span>page layouts</span></li><li><b>32</b><span>components</span></li><li><b>5</b><span>page furniture items</span></li><li><b>78</b><span>component variants</span></li>
-  </ul></div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#overview"><span>Back to</span><b>Overview</b></a><a class="pn next" href="#f2"><span>Next</span><b>F2 Mobile navigation</b></a></nav>
+</section><section class="comp" id="f2" data-comp aria-labelledby="f2-h">
+  <header class="chead">
+    <p class="crumb">Page furniture <span aria-hidden="true">·</span> 2 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="f2-h"><span class="code">F2</span>Mobile navigation</h2>
+    <p class="note">Takes the design system’s mobile menu styling where it suits, keeping today’s menu items.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Every page, on phones</dd></div><div><dt>Design system</dt><dd>nav</dd></div></dl>
+    <div class="askbox"><b>Decision needed</b><ul><li>Should search sit inside the mobile menu, as in the design system, or stay permanently visible in the header, as it is today?</li></ul></div>
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-change" data-note="f2-1"><span class="num">1</span><span class="tag">Change</span><span class="tx">The menu items take the design system’s mobile menu typography and spacing.</span></li><li class="t-option" data-note="f2-2"><span class="num">2</span><span class="tag">Option</span><span class="tx">The tinted background could be replaced with today’s white styling.</span></li><li class="t-ask" data-note="f2-3"><span class="num">3</span><span class="tag">Question for Dal</span><span class="tx">Should search sit inside the mobile menu, as in the design system, or stay permanently visible in the header, as it is today?</span></li><li class="t-out" data-note="f2-4"><span class="num">4</span><span class="tag">Not included</span><span class="tx">The high-contrast toggle, Ask CLA and the account and basket icons.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot small"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/f2.jpg" data-w="390" data-h="130" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/f2.jpg" width="390" height="130" alt="Today on claglobal.com" loading="lazy" decoding="async"></button><span class="pin t-ask" style="left:90.0%;top:37.0%" data-pin="f2-3" aria-hidden="true">3</span></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot tall"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/f2-82.jpg" data-w="370" data-h="800" aria-label="Enlarge: nav (mobile)"><img src="img/proposed/f2-82.jpg" width="370" height="800" alt="Proposed: design system (Figma): nav (mobile)" loading="lazy" decoding="async"></button><span class="pin t-change" style="left:50.0%;top:45.0%" data-pin="f2-1" aria-hidden="true">1</span><span class="pin t-option" style="left:15.0%;top:60.0%" data-pin="f2-2" aria-hidden="true">2</span><span class="pin t-ask" style="left:50.0%;top:18.5%" data-pin="f2-3" aria-hidden="true">3</span><span class="pin t-out" style="left:20.0%;top:1.7%" data-pin="f2-4" aria-hidden="true">4</span><span class="pin t-out" style="left:50.0%;top:88.0%" data-pin="f2-4" aria-hidden="true">4</span></div><figcaption>nav (mobile)</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#f1"><span>Previous</span><b>F1 Header</b></a><a class="pn next" href="#f3"><span>Next</span><b>F3 Footer</b></a></nav>
+</section><section class="comp" id="f3" data-comp aria-labelledby="f3-h">
+  <header class="chead">
+    <p class="crumb">Page furniture <span aria-hidden="true">·</span> 3 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="f3-h"><span class="code">F3</span>Footer</h2>
+    <p class="note">Becomes the design system footer. There are two versions to choose from, and the newsletter sign-up bar is taken out.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Every page; a slimmer version on the LinkedIn campaign page</dd></div><div><dt>Design system</dt><dd>footer (default)</dd></div></dl>
+    <div class="askbox"><b>Decision needed</b><ul><li>Do you prefer the dark blue footer or the white one?</li></ul></div>
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-option" data-note="f3-1"><span class="num">1</span><span class="tag">Option</span><span class="tx">Two footers for you to choose between: dark blue first, then white.</span></li><li class="t-out" data-note="f3-2"><span class="num">2</span><span class="tag">Not included</span><span class="tx">The newsletter sign-up bar at the top of the design system footer. If it’s wanted, it would be a separate call-to-action component rather than part of the footer.</span></li><li class="t-keep" data-note="f3-3"><span class="num">3</span><span class="tag">Kept</span><span class="tx">Today’s link columns and legal text, in the new layout. On phones the link columns fold into accordions.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/f3.jpg" data-w="1400" data-h="766" aria-label="Enlarge: Main example"><img src="img/today/f3.jpg" width="1400" height="766" alt="Today on claglobal.com: Main example" loading="lazy" decoding="async"></button></div><figcaption>Main example</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/f3b.jpg" data-w="1400" data-h="769" aria-label="Enlarge: campaign page footer"><img src="img/today/f3b.jpg" width="1400" height="769" alt="Today on claglobal.com: campaign page footer" loading="lazy" decoding="async"></button></div><figcaption>campaign page footer</figcaption></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><span class="opt">Option A</span><div class="ph pend"><span>Figma image to follow: <b>footer (dark blue)</b></span></div><figcaption>Footer on dark blue</figcaption></figure><figure class="shot"><span class="opt">Option B</span><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/f3-white.jpg" data-w="1466" data-h="818" aria-label="Enlarge: Footer on white, shown without the sign-up bar"><img src="img/proposed/f3-white.jpg" width="1466" height="818" alt="Proposed: design system (Figma): Footer on white, shown without the sign-up bar" loading="lazy" decoding="async"></button><span class="pin t-option" style="left:50.0%;top:8.0%" data-pin="f3-1" aria-hidden="true">1</span></div><figcaption>Footer on white, shown without the sign-up bar</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#f2"><span>Previous</span><b>F2 Mobile navigation</b></a><a class="pn next" href="#f4"><span>Next</span><b>F4 Breadcrumb</b></a></nav>
+</section><section class="comp" id="f4" data-comp aria-labelledby="f4-h">
+  <header class="chead">
+    <p class="crumb">Page furniture <span aria-hidden="true">·</span> 4 of 37 <span class="status s-retained">Kept, restyled</span></p>
+    <h2 id="f4-h"><span class="code">F4</span>Breadcrumb</h2>
+    <p class="note">Kept as it is, restyled in the design system’s fonts and colours.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Article and profile pages</dd></div><div><dt>Design system</dt><dd>Restyled (not in the design system)</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-keep" data-note="f4-1"><span class="num">1</span><span class="tag">Kept</span><span class="tx">Today’s breadcrumb functionality is kept.</span></li><li class="t-change" data-note="f4-2"><span class="num">2</span><span class="tag">Change</span><span class="tx">Styling follows the design system’s typography and colours. Our designer will interpret this, as there is no breadcrumb in the Figma library.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/f4.jpg" data-w="1240" data-h="73" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/f4.jpg" width="1240" height="73" alt="Today on claglobal.com" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:20.0%;top:50.0%" data-pin="f4-1" aria-hidden="true">1</span></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><p class="empty">The design system has no breadcrumb of its own. Today’s breadcrumb and its behaviour are kept, and our designer will style it in the new fonts and colours.</p></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#f3"><span>Previous</span><b>F3 Footer</b></a><a class="pn next" href="#f5"><span>Next</span><b>F5 Cookie consent</b></a></nav>
+</section><section class="comp" id="f5" data-comp aria-labelledby="f5-h">
+  <header class="chead">
+    <p class="crumb">Page furniture <span aria-hidden="true">·</span> 5 of 37 <span class="status s-retained">Kept, restyled</span></p>
+    <h2 id="f5-h"><span class="code">F5</span>Cookie consent</h2>
+    <p class="note">Kept as it is, restyled to match.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Every page, on a first visit</dd></div><div><dt>Design system</dt><dd>Restyled (not in the design system)</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-keep" data-note="f5-1"><span class="num">1</span><span class="tag">Kept</span><span class="tx">The existing OneTrust cookie banner and its settings are kept.</span></li><li class="t-change" data-note="f5-2"><span class="num">2</span><span class="tag">Change</span><span class="tx">Colours, type and buttons are restyled to match the design system. This is done in OneTrust’s styling settings, so nothing changes in how consent works.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/f5.jpg" data-w="1400" data-h="82" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/f5.jpg" width="1400" height="82" alt="Today on claglobal.com" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:30.0%;top:50.0%" data-pin="f5-1" aria-hidden="true">1</span></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><p class="empty">The design system has no cookie banner. The existing OneTrust banner is kept and restyled to match.</p></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#f4"><span>Previous</span><b>F4 Breadcrumb</b></a><a class="pn next" href="#c1"><span>Next</span><b>C1 Video hero</b></a></nav>
+</section><section class="comp" id="c1" data-comp aria-labelledby="c1-h">
+  <header class="chead">
+    <p class="crumb">Heroes and page headers <span aria-hidden="true">·</span> 6 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="c1-h"><span class="code">C1</span>Video hero</h2>
+    <p class="note">The design system’s video hero isn’t a good fit. We propose two options for you to choose from: keep today’s video hero with light restyling, or a more stylised version inspired by the design system.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Homepage, Media</dd></div><div><dt>Design system</dt><dd>Bespoke (inspired by hero-video-background and promo-banner)</dd></div></dl>
+    <div class="askbox"><b>Decision needed</b><ul><li>Should the homepage keep today’s video hero with minimal styling changes, or move to a more stylised version?</li></ul></div>
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-keep" data-note="c1-1"><span class="num">1</span><span class="tag">Kept</span><span class="tx">The white navigation stays separate from the video, above it, as it is today.</span></li><li class="t-keep" data-note="c1-2"><span class="num">2</span><span class="tag">Kept</span><span class="tx">The heading and introduction stay in a block beneath the video rather than over it.</span></li><li class="t-out" data-note="c1-3"><span class="num">3</span><span class="tag">Not included</span><span class="tx">White text over the moving video. It raises accessibility concerns, so the design system hero isn’t used as designed.</span></li><li class="t-option" data-note="c1-4"><span class="num">4</span><span class="tag">Option</span><span class="tx">Option 2 could bring in CLA Global’s existing overlapping blue and teal arrow motif alongside the design system’s styling.</span></li><li class="t-option" data-note="c1-5"><span class="num">5</span><span class="tag">Option</span><span class="tx">A design system promo component could sit below the video to introduce the new styling.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c1-full.jpg" data-w="1400" data-h="1061" aria-label="Enlarge: The complete homepage hero today: the video, then the white block with the heading and introduction"><img src="img/today/c1-full.jpg" width="1400" height="1061" alt="Today on claglobal.com: The complete homepage hero today: the video, then the white block with the heading and introduction" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:50.0%;top:4.5%" data-pin="c1-1" aria-hidden="true">1</span><span class="pin t-keep" style="left:50.0%;top:47.0%" data-pin="c1-2" aria-hidden="true">2</span></div><figcaption>The complete homepage hero today: the video, then the white block with the heading and introduction</figcaption></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><span class="opt">Option 1</span><div class="ph tbd"><span>Today’s video presentation, the heading and the introduction, restyled with the new fonts, colours and buttons. Design to follow.</span></div><figcaption>Keep today’s video hero, lightly restyled</figcaption></figure><figure class="shot"><span class="opt">Option 2</span><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c1-29.jpg" data-w="900" data-h="479" aria-label="Enlarge: Reference only: the design system video hero, as inspiration for a more stylised version"><img src="img/proposed/c1-29.jpg" width="900" height="479" alt="Proposed: design system (Figma): Reference only: the design system video hero, as inspiration for a more stylised version" loading="lazy" decoding="async"></button><span class="pin t-out" style="left:30.0%;top:50.0%" data-pin="c1-3" aria-hidden="true">3</span><span class="pin t-option" style="left:45.0%;top:25.0%" data-pin="c1-4" aria-hidden="true">4</span></div><figcaption>Reference only: the design system video hero, as inspiration for a more stylised version</figcaption></figure><figure class="shot"><span class="opt">Option 2</span><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c8-86.jpg" data-w="1070" data-h="292" aria-label="Enlarge: Reference only: a design system promo banner, one way to bring the new styling in below the video"><img src="img/proposed/c8-86.jpg" width="1070" height="292" alt="Proposed: design system (Figma): Reference only: a design system promo banner, one way to bring the new styling in below the video" loading="lazy" decoding="async"></button><span class="pin t-option" style="left:30.0%;top:40.0%" data-pin="c1-5" aria-hidden="true">5</span></div><figcaption>Reference only: a design system promo banner, one way to bring the new styling in below the video</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#f5"><span>Previous</span><b>F5 Cookie consent</b></a><a class="pn next" href="#c2"><span>Next</span><b>C2 Image banner</b></a></nav>
+</section><section class="comp" id="c2" data-comp aria-labelledby="c2-h">
+  <header class="chead">
+    <p class="crumb">Heroes and page headers <span aria-hidden="true">·</span> 7 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="c2-h"><span class="code">C2</span>Image banner</h2>
+    <p class="note">Becomes hero-simple with a navy image overlay, kept separate from the white navigation. Eyebrow, description and buttons are all optional.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Who We Are, What We Do and member firm pages</dd></div><div><dt>Design system</dt><dd>hero-simple (full-bleed media, navy overlay)</dd></div></dl>
+    <div class="askbox"><b>Decision needed</b><ul><li>Are you happy with a navy image overlay and a separate white navigation?</li></ul></div>
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-change" data-note="c2-1"><span class="num">1</span><span class="tag">Change</span><span class="tx">The white navigation stays separate, above the hero, rather than sitting over the image.</span></li><li class="t-change" data-note="c2-2"><span class="num">2</span><span class="tag">Change</span><span class="tx">A navy overlay on the image, rather than the charcoal shown here.</span></li><li class="t-option" data-note="c2-3"><span class="num">3</span><span class="tag">Option</span><span class="tx">The eyebrow is optional.</span></li><li class="t-option" data-note="c2-4"><span class="num">4</span><span class="tag">Option</span><span class="tx">The description and buttons are optional.</span></li><li class="t-option" data-note="c2-5"><span class="num">5</span><span class="tag">Option</span><span class="tx">Two heights: full height, or a reduced-height banner with just the title and image.</span></li><li class="t-change" data-note="c2-6"><span class="num">6</span><span class="tag">Change</span><span class="tx">The same component can be used further down a page, with an H2 instead of an H1.</span></li><li class="t-out" data-note="c2-7"><span class="num">7</span><span class="tag">Not included</span><span class="tx">The pause control and the share, contact, print and listen tools, which aren’t on these pages today.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c2.jpg" data-w="1400" data-h="566" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c2.jpg" width="1400" height="566" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><span class="opt">Full height</span><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c2-hero-simple.jpg" data-w="950" data-h="404" aria-label="Enlarge: hero-simple with the image overlay, shown without the navigation"><img src="img/proposed/c2-hero-simple.jpg" width="950" height="404" alt="Proposed: design system (Figma): hero-simple with the image overlay, shown without the navigation" loading="lazy" decoding="async"></button><span class="pin t-change" style="left:50.0%;top:3.0%" data-pin="c2-1" aria-hidden="true">1</span><span class="pin t-change" style="left:70.0%;top:35.0%" data-pin="c2-2" aria-hidden="true">2</span><span class="pin t-option" style="left:11.0%;top:16.0%" data-pin="c2-3" aria-hidden="true">3</span><span class="pin t-option" style="left:13.0%;top:71.0%" data-pin="c2-4" aria-hidden="true">4</span><span class="pin t-out" style="left:90.5%;top:83.0%" data-pin="c2-7" aria-hidden="true">7</span><span class="pin t-out" style="left:85.0%;top:95.0%" data-pin="c2-7" aria-hidden="true">7</span></div><figcaption>hero-simple with the image overlay, shown without the navigation</figcaption></figure><figure class="shot"><span class="opt">Reduced height</span><div class="ph tbd"><span>The same component at a reduced height, with just the title over the image.</span></div><figcaption>Reduced-height banner</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c2-46.jpg" data-w="920" data-h="518" aria-label="Enlarge: visual-full: image only, for the thin banner option"><img src="img/proposed/c2-46.jpg" width="920" height="518" alt="Proposed: design system (Figma): visual-full: image only, for the thin banner option" loading="lazy" decoding="async"></button></div><figcaption>visual-full: image only, for the thin banner option</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c1"><span>Previous</span><b>C1 Video hero</b></a><a class="pn next" href="#c3"><span>Next</span><b>C3 Page title band</b></a></nav>
+</section><section class="comp" id="c3" data-comp aria-labelledby="c3-h">
+  <header class="chead">
+    <p class="crumb">Heroes and page headers <span aria-hidden="true">·</span> 8 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="c3-h"><span class="code">C3</span>Page title band</h2>
+    <p class="note">Becomes the design system promo banner (One Digital): a gradient band that can show just the page title.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Most inner pages</dd></div><div><dt>Design system</dt><dd>promo-banner (One Digital)</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-change" data-note="c3-1"><span class="num">1</span><span class="tag">Change</span><span class="tx">Replaces the earlier hero-simple mapping with the promo banner’s gradient styling.</span></li><li class="t-option" data-note="c3-2"><span class="num">2</span><span class="tag">Option</span><span class="tx">The gradient could use CLA Global’s navy and teal.</span></li><li class="t-option" data-note="c3-3"><span class="num">3</span><span class="tag">Option</span><span class="tx">Description and buttons are optional, so the band can show just the page title.</span></li><li class="t-change" data-note="c3-4"><span class="num">4</span><span class="tag">Change</span><span class="tx">The height adjusts to the content.</span></li><li class="t-combine" data-note="c3-5"><span class="num">5</span><span class="tag">Combination</span><span class="tx">The same component could sit beneath the video or image heroes (C1 and C2).</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c3.jpg" data-w="1400" data-h="176" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c3.jpg" width="1400" height="176" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="ph pend"><span>Figma image to follow: <b>promo-banner, One Digital</b></span></div><figcaption>promo-banner (One Digital)</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c2"><span>Previous</span><b>C2 Image banner</b></a><a class="pn next" href="#c4"><span>Next</span><b>C4 Listing header</b></a></nav>
+</section><section class="comp" id="c4" data-comp aria-labelledby="c4-h">
+  <header class="chead">
+    <p class="crumb">Heroes and page headers <span aria-hidden="true">·</span> 9 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="c4-h"><span class="code">C4</span>Listing header</h2>
+    <p class="note">Uses the same promo banner as C3, with the heading centred where it suits.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Insights, Media</dd></div><div><dt>Design system</dt><dd>promo-banner (One Digital)</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-change" data-note="c4-1"><span class="num">1</span><span class="tag">Change</span><span class="tx">Replaces the design system listing header with the C3 promo banner.</span></li><li class="t-option" data-note="c4-2"><span class="num">2</span><span class="tag">Option</span><span class="tx">The heading can be centred where appropriate.</span></li><li class="t-out" data-note="c4-3"><span class="num">3</span><span class="tag">Not included</span><span class="tx">The search box, filters and result count. Insights and Media don’t have filtering today, so adding it would add scope.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c4.jpg" data-w="1400" data-h="263" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c4.jpg" width="1400" height="263" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="ph pend"><span>Figma image to follow: <b>promo-banner, One Digital</b></span></div><figcaption>promo-banner (One Digital), as for C3</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c4-67.jpg" data-w="972" data-h="196" aria-label="Enlarge: Not proposed: the design system listing header with search and filters"><img src="img/proposed/c4-67.jpg" width="972" height="196" alt="Proposed: design system (Figma): Not proposed: the design system listing header with search and filters" loading="lazy" decoding="async"></button><span class="pin t-out" style="left:10.0%;top:75.0%" data-pin="c4-3" aria-hidden="true">3</span><span class="pin t-out" style="left:82.0%;top:75.0%" data-pin="c4-3" aria-hidden="true">3</span></div><figcaption>Not proposed: the design system listing header with search and filters</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c3"><span>Previous</span><b>C3 Page title band</b></a><a class="pn next" href="#c5"><span>Next</span><b>C5 Article hero</b></a></nav>
+</section><section class="comp" id="c5" data-comp aria-labelledby="c5-h">
+  <header class="chead">
+    <p class="crumb">Heroes and page headers <span aria-hidden="true">·</span> 10 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="c5-h"><span class="code">C5</span>Article hero</h2>
+    <p class="note">Keeps the design system’s article header, simplified: the title, summary and details stay, and features the site doesn’t have today are left out.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>66 insight and news pages</dd></div><div><dt>Design system</dt><dd>content-primary-feature-detail</dd></div></dl>
+    <div class="askbox"><b>Decision needed</b><ul><li>Which of the extra article features, if any, are needed?</li></ul></div>
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-keep" data-note="c5-1"><span class="num">1</span><span class="tag">Kept</span><span class="tx">The article title, summary and its details (date, reading time, authors).</span></li><li class="t-out" data-note="c5-2"><span class="num">2</span><span class="tag">Not included</span><span class="tx">The additional CLA logo above the title.</span></li><li class="t-out" data-note="c5-3"><span class="num">3</span><span class="tag">Not included</span><span class="tx">The generic ‘Article’ label.</span></li><li class="t-out" data-note="c5-4"><span class="num">4</span><span class="tag">Not included</span><span class="tx">The listen, print and extra sharing tools, and the in-article navigation bar, unless you confirm any are needed.</span></li><li class="t-option" data-note="c5-5"><span class="num">5</span><span class="tag">Option</span><span class="tx">Whether the existing breadcrumb stays above the article header.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c5.jpg" data-w="1400" data-h="415" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c5.jpg" width="1400" height="415" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c5-41.jpg" data-w="1010" data-h="667" aria-label="Enlarge: content-primary-feature-detail"><img src="img/proposed/c5-41.jpg" width="1010" height="667" alt="Proposed: design system (Figma): content-primary-feature-detail" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:6.0%;top:42.0%" data-pin="c5-1" aria-hidden="true">1</span><span class="pin t-keep" style="left:69.0%;top:37.0%" data-pin="c5-1" aria-hidden="true">1</span><span class="pin t-out" style="left:20.0%;top:23.0%" data-pin="c5-2" aria-hidden="true">2</span><span class="pin t-out" style="left:11.0%;top:29.0%" data-pin="c5-3" aria-hidden="true">3</span><span class="pin t-out" style="left:82.0%;top:96.5%" data-pin="c5-4" aria-hidden="true">4</span><span class="pin t-out" style="left:28.0%;top:96.5%" data-pin="c5-4" aria-hidden="true">4</span></div><figcaption>content-primary-feature-detail</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c4"><span>Previous</span><b>C4 Listing header</b></a><a class="pn next" href="#c6"><span>Next</span><b>C6 Profile hero</b></a></nav>
+</section><section class="comp" id="c6" data-comp aria-labelledby="c6-h">
+  <header class="chead">
+    <p class="crumb">Heroes and page headers <span aria-hidden="true">·</span> 11 of 37 <span class="status s-remove">Could be removed</span></p>
+    <h2 id="c6-h"><span class="code">C6</span>Profile hero</h2>
+    <p class="note">May not be needed. If individual profile pages are required, they’d use the upper part of the design system’s person header.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>78 leadership and contact profiles</dd></div><div><dt>Design system</dt><dd>content-primary-feature-detail (person, upper section only)</dd></div></dl>
+    <div class="askbox"><b>Decision needed</b><ul><li>Are individual profile pages needed? We think profile records may only support the leadership listing. If so, this component can be removed, along with C26.</li></ul></div>
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-change" data-note="c6-1"><span class="num">1</span><span class="tag">Change</span><span class="tx">Replaces the article-style mapping with the person header from the design system’s print rules (the Jen Leary example).</span></li><li class="t-out" data-note="c6-2"><span class="num">2</span><span class="tag">Not included</span><span class="tx">The large image beneath the profile details. Only the upper profile section is kept.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c6.jpg" data-w="1400" data-h="650" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c6.jpg" width="1400" height="650" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="ph pend"><span>Figma image to follow: <b>content-primary-feature-detail (person), the Jen Leary example</b></span></div><figcaption>Person header, upper section only</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c5"><span>Previous</span><b>C5 Article hero</b></a><a class="pn next" href="#c7"><span>Next</span><b>C7 Campaign hero</b></a></nav>
+</section><section class="comp" id="c7" data-comp aria-labelledby="c7-h">
+  <header class="chead">
+    <p class="crumb">Heroes and page headers <span aria-hidden="true">·</span> 12 of 37 <span class="status s-bespoke">Bespoke, kept</span></p>
+    <h2 id="c7-h"><span class="code">C7</span>Campaign hero</h2>
+    <p class="note">A bespoke component for CLA Global campaigns. The existing layout and functionality are kept, with fonts and styling adapted to the design system.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>LinkedIn campaign</dd></div><div><dt>Design system</dt><dd>Bespoke (restyled)</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-keep" data-note="c7-1"><span class="num">1</span><span class="tag">Kept</span><span class="tx">The existing layout and functionality, which were designed for a specific campaign.</span></li><li class="t-change" data-note="c7-2"><span class="num">2</span><span class="tag">Change</span><span class="tx">Fonts and styling adapted to align with the design system.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c7.jpg" data-w="1400" data-h="424" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c7.jpg" width="1400" height="424" alt="Today on claglobal.com" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:50.0%;top:55.0%" data-pin="c7-1" aria-hidden="true">1</span></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><p class="empty">Kept as it is. The layout and video stay the same, with fonts, colours and buttons from the design system.</p></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c6"><span>Previous</span><b>C6 Profile hero</b></a><a class="pn next" href="#c8"><span>Next</span><b>C8 Intro and call-to-action blocks</b></a></nav>
+</section><section class="comp" id="c8" data-comp aria-labelledby="c8-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 13 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="c8-h"><span class="code">C8</span>Intro and call-to-action blocks</h2>
+    <p class="note">Becomes a compact promo banner with detail (One Connect Detail or One Digital Detail), so it looks different from the page headers.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Most pages (the centralRichText block is used 114 times)</dd></div><div><dt>Design system</dt><dd>promo-banner (One Connect Detail / One Digital Detail)</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-change" data-note="c8-1"><span class="num">1</span><span class="tag">Change</span><span class="tx">Replaces the hero-style mapping, which looked too much like the page headers, with a more compact call-to-action treatment.</span></li><li class="t-keep" data-note="c8-2"><span class="num">2</span><span class="tag">Kept</span><span class="tx">Today’s stacked, centred content arrangement can be kept.</span></li><li class="t-option" data-note="c8-3"><span class="num">3</span><span class="tag">Option</span><span class="tx">Teal gradient or dark blue background.</span></li><li class="t-option" data-note="c8-4"><span class="num">4</span><span class="tag">Option</span><span class="tx">Today’s angled transition into the footer could be kept, although the new styling may make it unnecessary.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c8.jpg" data-w="1400" data-h="442" aria-label="Enlarge: Main example"><img src="img/today/c8.jpg" width="1400" height="442" alt="Today on claglobal.com: Main example" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:60.0%;top:45.0%" data-pin="c8-2" aria-hidden="true">2</span><span class="pin t-option" style="left:85.0%;top:94.0%" data-pin="c8-4" aria-hidden="true">4</span></div><figcaption>Main example</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c8b.jpg" data-w="1400" data-h="291" aria-label="Enlarge: &#x27;Contact Us&#x27; block, Advisory"><img src="img/today/c8b.jpg" width="1400" height="291" alt="Today on claglobal.com: &#x27;Contact Us&#x27; block, Advisory" loading="lazy" decoding="async"></button></div><figcaption>&#x27;Contact Us&#x27; block, Advisory</figcaption></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><span class="opt">Option A</span><div class="ph pend"><span>Figma image to follow: <b>promo-banner, One Connect Detail</b></span></div><figcaption>promo-banner (One Connect Detail)</figcaption></figure><figure class="shot"><span class="opt">Option B</span><div class="ph pend"><span>Figma image to follow: <b>promo-banner, One Digital Detail</b></span></div><figcaption>promo-banner (One Digital Detail)</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c7"><span>Previous</span><b>C7 Campaign hero</b></a><a class="pn next" href="#c9"><span>Next</span><b>C9 Feature trio</b></a></nav>
+</section><section class="comp" id="c9" data-comp aria-labelledby="c9-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 14 of 37 <span class="status s-revised">Mapping revised</span></p>
+    <h2 id="c9-h"><span class="code">C9</span>Feature trio</h2>
+    <p class="note">Becomes content-multi-feature with three items, to suit what it’s for: short, benefits-led statements.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Homepage &#x27;Why Join&#x27;, Why CLA Global?, Our Brand and Values</dd></div><div><dt>Design system</dt><dd>content-multi-feature (Connect 3 / Digital 3)</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-change" data-note="c9-1"><span class="num">1</span><span class="tag">Change</span><span class="tx">Replaces the callouts and image-grid mapping, which didn’t suit communicating membership benefits.</span></li><li class="t-keep" data-note="c9-2"><span class="num">2</span><span class="tag">Kept</span><span class="tx">The three-column layout and concise, benefits-led content.</span></li><li class="t-option" data-note="c9-3"><span class="num">3</span><span class="tag">Option</span><span class="tx">Calls to action are optional.</span></li><li class="t-option" data-note="c9-4"><span class="num">4</span><span class="tag">Option</span><span class="tx">White or coloured (gradient) background.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c9.jpg" data-w="1400" data-h="536" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c9.jpg" width="1400" height="536" alt="Today on claglobal.com" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:50.0%;top:55.0%" data-pin="c9-2" aria-hidden="true">2</span></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><span class="opt">Option A</span><div class="ph pend"><span>Figma image to follow: <b>content-multi-feature, Connect, 3 items</b></span></div><figcaption>content-multi-feature (Connect 3)</figcaption></figure><figure class="shot"><span class="opt">Option B</span><div class="ph pend"><span>Figma image to follow: <b>content-multi-feature, Digital, 3 items</b></span></div><figcaption>content-multi-feature (Digital 3)</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c8"><span>Previous</span><b>C8 Intro and call-to-action blocks</b></a><a class="pn next" href="#c10"><span>Next</span><b>C10 Full-width image and text</b></a></nav>
+</section><section class="comp" id="c10" data-comp aria-labelledby="c10-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 15 of 37 <span class="status s-retained">Kept, restyled</span></p>
+    <h2 id="c10-h"><span class="code">C10</span>Full-width image and text</h2>
+    <p class="note">Stays mapped to content-featured-single, with a choice of background colours.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Homepage and member firm pages (48 uses)</dd></div><div><dt>Design system</dt><dd>content-featured-single</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-keep" data-note="c10-1"><span class="num">1</span><span class="tag">Kept</span><span class="tx">Today’s structure stays largely unchanged.</span></li><li class="t-option" data-note="c10-2"><span class="num">2</span><span class="tag">Option</span><span class="tx">Alternative background colours, drawing on the design system’s promo designs.</span></li><li class="t-option" data-note="c10-3"><span class="num">3</span><span class="tag">Option</span><span class="tx">Image or video, where appropriate.</span></li><li class="t-out" data-note="c10-4"><span class="num">4</span><span class="tag">Not included</span><span class="tx">Modal or pop-over behaviour. Video plays the way it does today rather than in an overlay.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c10.jpg" data-w="1400" data-h="490" aria-label="Enlarge: Main example"><img src="img/today/c10.jpg" width="1400" height="490" alt="Today on claglobal.com: Main example" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:25.0%;top:50.0%" data-pin="c10-1" aria-hidden="true">1</span></div><figcaption>Main example</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c10b.jpg" data-w="1400" data-h="486" aria-label="Enlarge: homepage &#x27;About CLA Global&#x27;"><img src="img/today/c10b.jpg" width="1400" height="486" alt="Today on claglobal.com: homepage &#x27;About CLA Global&#x27;" loading="lazy" decoding="async"></button></div><figcaption>homepage &#x27;About CLA Global&#x27;</figcaption></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c10-43.jpg" data-w="1020" data-h="425" aria-label="Enlarge: content-featured-single"><img src="img/proposed/c10-43.jpg" width="1020" height="425" alt="Proposed: design system (Figma): content-featured-single" loading="lazy" decoding="async"></button><span class="pin t-option" style="left:20.0%;top:85.0%" data-pin="c10-2" aria-hidden="true">2</span><span class="pin t-out" style="left:75.0%;top:50.0%" data-pin="c10-4" aria-hidden="true">4</span></div><figcaption>content-featured-single</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c9"><span>Previous</span><b>C9 Feature trio</b></a><a class="pn next" href="#c11"><span>Next</span><b>C11 Split content (image or video)</b></a></nav>
+</section><section class="comp" id="c11" data-comp aria-labelledby="c11-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 16 of 37 <span class="status s-retained">Kept, restyled</span></p>
+    <h2 id="c11-h"><span class="code">C11</span>Split content (image or video)</h2>
+    <p class="note">Stays mapped to content-featured-single, with minor refinements.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>What We Do, Why CLA Global?</dd></div><div><dt>Design system</dt><dd>content-featured-single, content-video</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-option" data-note="c11-1"><span class="num">1</span><span class="tag">Option</span><span class="tx">Image or video.</span></li><li class="t-option" data-note="c11-2"><span class="num">2</span><span class="tag">Option</span><span class="tx">Media on the left or the right.</span></li><li class="t-keep" data-note="c11-3"><span class="num">3</span><span class="tag">Kept</span><span class="tx">The white background.</span></li><li class="t-change" data-note="c11-4"><span class="num">4</span><span class="tag">Change</span><span class="tx">Updated typography and styling, as for C10.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c11.jpg" data-w="1400" data-h="970" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c11.jpg" width="1400" height="970" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c11-43.jpg" data-w="1020" data-h="425" aria-label="Enlarge: content-featured-single"><img src="img/proposed/c11-43.jpg" width="1020" height="425" alt="Proposed: design system (Figma): content-featured-single" loading="lazy" decoding="async"></button><span class="pin t-option" style="left:75.0%;top:50.0%" data-pin="c11-1" aria-hidden="true">1</span></div><figcaption>content-featured-single</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c11-50.jpg" data-w="1070" data-h="436" aria-label="Enlarge: content-video"><img src="img/proposed/c11-50.jpg" width="1070" height="436" alt="Proposed: design system (Figma): content-video" loading="lazy" decoding="async"></button></div><figcaption>content-video</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c10"><span>Previous</span><b>C10 Full-width image and text</b></a><a class="pn next" href="#c12"><span>Next</span><b>C12 Stats counter</b></a></nav>
+</section><section class="comp" id="c12" data-comp aria-labelledby="c12-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 17 of 37 <span class="status s-retained">Kept, restyled</span></p>
+    <h2 id="c12-h"><span class="code">C12</span>Stats counter</h2>
+    <p class="note">Today’s stats counter is kept, with its animated numbers, and restyled with the design system’s typography.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Homepage, Why CLA Global?, Who We Are</dd></div><div><dt>Design system</dt><dd>Existing component, restyled (typography from content-stats)</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-keep" data-note="c12-1"><span class="num">1</span><span class="tag">Kept</span><span class="tx">The current layout and the animated number counters, which were built for the membership uplift work.</span></li><li class="t-change" data-note="c12-2"><span class="num">2</span><span class="tag">Change</span><span class="tx">Typography updated to match the design system.</span></li><li class="t-option" data-note="c12-3"><span class="num">3</span><span class="tag">Option</span><span class="tx">Today’s teal bars could take the design system’s green or teal accent.</span></li><li class="t-out" data-note="c12-4"><span class="num">4</span><span class="tag">Not included</span><span class="tx">Replacing the component with a static three-card layout.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c12.jpg" data-w="1400" data-h="350" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c12.jpg" width="1400" height="350" alt="Today on claglobal.com" loading="lazy" decoding="async"></button><span class="pin t-keep" style="left:6.0%;top:62.0%" data-pin="c12-1" aria-hidden="true">1</span><span class="pin t-option" style="left:50.0%;top:38.0%" data-pin="c12-3" aria-hidden="true">3</span></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c12-36.jpg" data-w="1000" data-h="156" aria-label="Enlarge: content-stats: typography reference only"><img src="img/proposed/c12-36.jpg" width="1000" height="156" alt="Proposed: design system (Figma): content-stats: typography reference only" loading="lazy" decoding="async"></button><span class="pin t-change" style="left:4.0%;top:25.0%" data-pin="c12-2" aria-hidden="true">2</span></div><figcaption>content-stats: typography reference only</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c11"><span>Previous</span><b>C11 Split content (image or video)</b></a><a class="pn next" href="#c13"><span>Next</span><b>C13 Three-card row</b></a></nav>
+</section><section class="comp" id="c13" data-comp aria-labelledby="c13-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 18 of 37 </p>
+    <h2 id="c13-h"><span class="code">C13</span>Three-card row</h2>
+    <p class="note">Becomes content-stats for figures, or quick-links for link cards.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Member firm pages (stat cards), Members Hub (link cards)</dd></div><div><dt>Design system</dt><dd>content-stats, quick-links</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c13.jpg" data-w="1400" data-h="409" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c13.jpg" width="1400" height="409" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c13-36.jpg" data-w="1000" data-h="156" aria-label="Enlarge: content-stats"><img src="img/proposed/c13-36.jpg" width="1000" height="156" alt="Proposed: design system (Figma): content-stats" loading="lazy" decoding="async"></button></div><figcaption>content-stats</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c13-48.jpg" data-w="1060" data-h="386" aria-label="Enlarge: quick-links"><img src="img/proposed/c13-48.jpg" width="1060" height="386" alt="Proposed: design system (Figma): quick-links" loading="lazy" decoding="async"></button></div><figcaption>quick-links</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c12"><span>Previous</span><b>C12 Stats counter</b></a><a class="pn next" href="#c14"><span>Next</span><b>C14 Quote</b></a></nav>
+</section><section class="comp" id="c14" data-comp aria-labelledby="c14-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 19 of 37 </p>
+    <h2 id="c14-h"><span class="code">C14</span>Quote</h2>
+    <p class="note">Becomes content-quote.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Why CLA Global?, Who We Are</dd></div><div><dt>Design system</dt><dd>content-quote</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c14.jpg" data-w="1400" data-h="370" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c14.jpg" width="1400" height="370" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c14-37.jpg" data-w="960" data-h="400" aria-label="Enlarge: content-quote"><img src="img/proposed/c14-37.jpg" width="960" height="400" alt="Proposed: design system (Figma): content-quote" loading="lazy" decoding="async"></button></div><figcaption>content-quote</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c13"><span>Previous</span><b>C13 Three-card row</b></a><a class="pn next" href="#c15"><span>Next</span><b>C15 Rich text</b></a></nav>
+</section><section class="comp" id="c15" data-comp aria-labelledby="c15-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 20 of 37 </p>
+    <h2 id="c15-h"><span class="code">C15</span>Rich text</h2>
+    <p class="note">Becomes content-richtext.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Body text on every content page</dd></div><div><dt>Design system</dt><dd>content-richtext</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c15.jpg" data-w="1400" data-h="498" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c15.jpg" width="1400" height="498" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot tall"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c15-32.jpg" data-w="323" data-h="1600" aria-label="Enlarge: content-richtext"><img src="img/proposed/c15-32.jpg" width="323" height="1600" alt="Proposed: design system (Figma): content-richtext" loading="lazy" decoding="async"></button></div><figcaption>content-richtext</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c14"><span>Previous</span><b>C14 Quote</b></a><a class="pn next" href="#c16"><span>Next</span><b>C16 Buttons</b></a></nav>
+</section><section class="comp" id="c16" data-comp aria-labelledby="c16-h">
+  <header class="chead">
+    <p class="crumb">Content blocks <span aria-hidden="true">·</span> 21 of 37 </p>
+    <h2 id="c16-h"><span class="code">C16</span>Buttons</h2>
+    <p class="note">Becomes the design system button set. The Figma image uses its own placeholder labels.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Every page</dd></div><div><dt>Design system</dt><dd>button</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot small"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c16.jpg" data-w="640" data-h="120" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c16.jpg" width="640" height="120" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot small"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c16-8.jpg" data-w="842" data-h="651" aria-label="Enlarge: button"><img src="img/proposed/c16-8.jpg" width="842" height="651" alt="Proposed: design system (Figma): button" loading="lazy" decoding="async"></button></div><figcaption>button</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c15"><span>Previous</span><b>C15 Rich text</b></a><a class="pn next" href="#c17"><span>Next</span><b>C17 Insight and case study carousel</b></a></nav>
+</section><section class="comp" id="c17" data-comp aria-labelledby="c17-h">
+  <header class="chead">
+    <p class="crumb">Listings and cards <span aria-hidden="true">·</span> 22 of 37 </p>
+    <h2 id="c17-h"><span class="code">C17</span>Insight and case study carousel</h2>
+    <p class="note">Becomes carousel-row.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Homepage, LinkedIn campaign</dd></div><div><dt>Design system</dt><dd>carousel-row</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c17.jpg" data-w="1400" data-h="836" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c17.jpg" width="1400" height="836" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c17-24.jpg" data-w="1000" data-h="713" aria-label="Enlarge: carousel-row"><img src="img/proposed/c17-24.jpg" width="1000" height="713" alt="Proposed: design system (Figma): carousel-row" loading="lazy" decoding="async"></button></div><figcaption>carousel-row</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c16"><span>Previous</span><b>C16 Buttons</b></a><a class="pn next" href="#c18"><span>Next</span><b>C18 Latest insights strip</b></a></nav>
+</section><section class="comp" id="c18" data-comp aria-labelledby="c18-h">
+  <header class="chead">
+    <p class="crumb">Listings and cards <span aria-hidden="true">·</span> 23 of 37 </p>
+    <h2 id="c18-h"><span class="code">C18</span>Latest insights strip</h2>
+    <p class="note">Becomes content-row-small.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>What We Do</dd></div><div><dt>Design system</dt><dd>content-row-small</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c18.jpg" data-w="1400" data-h="681" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c18.jpg" width="1400" height="681" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c18-47.jpg" data-w="1050" data-h="488" aria-label="Enlarge: content-row-small"><img src="img/proposed/c18-47.jpg" width="1050" height="488" alt="Proposed: design system (Figma): content-row-small" loading="lazy" decoding="async"></button></div><figcaption>content-row-small</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c17"><span>Previous</span><b>C17 Insight and case study carousel</b></a><a class="pn next" href="#c19"><span>Next</span><b>C19 Featured insights band</b></a></nav>
+</section><section class="comp" id="c19" data-comp aria-labelledby="c19-h">
+  <header class="chead">
+    <p class="crumb">Listings and cards <span aria-hidden="true">·</span> 24 of 37 </p>
+    <h2 id="c19-h"><span class="code">C19</span>Featured insights band</h2>
+    <p class="note">Becomes card-showcase.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Insights, Media</dd></div><div><dt>Design system</dt><dd>card-showcase</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c19.jpg" data-w="1400" data-h="500" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c19.jpg" width="1400" height="500" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c19-27.jpg" data-w="1000" data-h="506" aria-label="Enlarge: card-showcase"><img src="img/proposed/c19-27.jpg" width="1000" height="506" alt="Proposed: design system (Figma): card-showcase" loading="lazy" decoding="async"></button></div><figcaption>card-showcase</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c18"><span>Previous</span><b>C18 Latest insights strip</b></a><a class="pn next" href="#c20"><span>Next</span><b>C20 Article grid and pagination</b></a></nav>
+</section><section class="comp" id="c20" data-comp aria-labelledby="c20-h">
+  <header class="chead">
+    <p class="crumb">Listings and cards <span aria-hidden="true">·</span> 25 of 37 </p>
+    <h2 id="c20-h"><span class="code">C20</span>Article grid and pagination</h2>
+    <p class="note">Becomes listing-mosaic, with the design system pagination.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Insights, Media</dd></div><div><dt>Design system</dt><dd>listing-mosaic</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c20.jpg" data-w="1400" data-h="1036" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c20.jpg" width="1400" height="1036" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c20-68.jpg" data-w="1000" data-h="995" aria-label="Enlarge: listing-mosaic"><img src="img/proposed/c20-68.jpg" width="1000" height="995" alt="Proposed: design system (Figma): listing-mosaic" loading="lazy" decoding="async"></button></div><figcaption>listing-mosaic</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c19"><span>Previous</span><b>C19 Featured insights band</b></a><a class="pn next" href="#c21"><span>Next</span><b>C21 Firm directory</b></a></nav>
+</section><section class="comp" id="c21" data-comp aria-labelledby="c21-h">
+  <header class="chead">
+    <p class="crumb">Listings and cards <span aria-hidden="true">·</span> 26 of 37 </p>
+    <h2 id="c21-h"><span class="code">C21</span>Firm directory</h2>
+    <p class="note">Becomes listing-location. The map and filters aren&#x27;t included, as the directory has no address or map data.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Network firms, Alliance firms</dd></div><div><dt>Design system</dt><dd>listing-location</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c21.jpg" data-w="1400" data-h="821" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c21.jpg" width="1400" height="821" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c21-69.jpg" data-w="990" data-h="695" aria-label="Enlarge: listing-location"><img src="img/proposed/c21-69.jpg" width="990" height="695" alt="Proposed: design system (Figma): listing-location" loading="lazy" decoding="async"></button></div><figcaption>listing-location</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c20"><span>Previous</span><b>C20 Article grid and pagination</b></a><a class="pn next" href="#c22"><span>Next</span><b>C22 Services icon grid</b></a></nav>
+</section><section class="comp" id="c22" data-comp aria-labelledby="c22-h">
+  <header class="chead">
+    <p class="crumb">People and firms <span aria-hidden="true">·</span> 27 of 37 </p>
+    <h2 id="c22-h"><span class="code">C22</span>Services icon grid</h2>
+    <p class="note">Becomes content-grid-with-image, in its icon version.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Member firm pages</dd></div><div><dt>Design system</dt><dd>content-grid-with-image</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c22.jpg" data-w="1400" data-h="298" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c22.jpg" width="1400" height="298" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c22-38.jpg" data-w="980" data-h="699" aria-label="Enlarge: content-grid-with-image"><img src="img/proposed/c22-38.jpg" width="980" height="699" alt="Proposed: design system (Figma): content-grid-with-image" loading="lazy" decoding="async"></button></div><figcaption>content-grid-with-image</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c21"><span>Previous</span><b>C21 Firm directory</b></a><a class="pn next" href="#c23"><span>Next</span><b>C23 Firm contacts</b></a></nav>
+</section><section class="comp" id="c23" data-comp aria-labelledby="c23-h">
+  <header class="chead">
+    <p class="crumb">People and firms <span aria-hidden="true">·</span> 28 of 37 </p>
+    <h2 id="c23-h"><span class="code">C23</span>Firm contacts</h2>
+    <p class="note">Becomes card-people.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Member firm pages</dd></div><div><dt>Design system</dt><dd>card-people</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c23.jpg" data-w="1400" data-h="277" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c23.jpg" width="1400" height="277" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c23-28.jpg" data-w="1000" data-h="442" aria-label="Enlarge: card-people"><img src="img/proposed/c23-28.jpg" width="1000" height="442" alt="Proposed: design system (Figma): card-people" loading="lazy" decoding="async"></button></div><figcaption>card-people</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c22"><span>Previous</span><b>C22 Services icon grid</b></a><a class="pn next" href="#c24"><span>Next</span><b>C24 Team grid</b></a></nav>
+</section><section class="comp" id="c24" data-comp aria-labelledby="c24-h">
+  <header class="chead">
+    <p class="crumb">People and firms <span aria-hidden="true">·</span> 29 of 37 </p>
+    <h2 id="c24-h"><span class="code">C24</span>Team grid</h2>
+    <p class="note">Becomes listing-leadership, or team-row for rows of related people.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Leadership; related people on profiles</dd></div><div><dt>Design system</dt><dd>listing-leadership, team-row</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c24.jpg" data-w="1400" data-h="1156" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c24.jpg" width="1400" height="1156" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot tall"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c24-70.jpg" data-w="529" data-h="1250" aria-label="Enlarge: listing-leadership"><img src="img/proposed/c24-70.jpg" width="529" height="1250" alt="Proposed: design system (Figma): listing-leadership" loading="lazy" decoding="async"></button></div><figcaption>listing-leadership</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c24-35.jpg" data-w="1000" data-h="456" aria-label="Enlarge: team-row"><img src="img/proposed/c24-35.jpg" width="1000" height="456" alt="Proposed: design system (Figma): team-row" loading="lazy" decoding="async"></button></div><figcaption>team-row</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c23"><span>Previous</span><b>C23 Firm contacts</b></a><a class="pn next" href="#c25"><span>Next</span><b>C25 Specialist contacts</b></a></nav>
+</section><section class="comp" id="c25" data-comp aria-labelledby="c25-h">
+  <header class="chead">
+    <p class="crumb">People and firms <span aria-hidden="true">·</span> 30 of 37 </p>
+    <h2 id="c25-h"><span class="code">C25</span>Specialist contacts</h2>
+    <p class="note">Becomes card-people, with the specialism as a label.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Advisory</dd></div><div><dt>Design system</dt><dd>card-people</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c25.jpg" data-w="1400" data-h="583" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c25.jpg" width="1400" height="583" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c25-28.jpg" data-w="1000" data-h="442" aria-label="Enlarge: card-people"><img src="img/proposed/c25-28.jpg" width="1000" height="442" alt="Proposed: design system (Figma): card-people" loading="lazy" decoding="async"></button></div><figcaption>card-people</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c24"><span>Previous</span><b>C24 Team grid</b></a><a class="pn next" href="#c26"><span>Next</span><b>C26 Profile sidebar</b></a></nav>
+</section><section class="comp" id="c26" data-comp aria-labelledby="c26-h">
+  <header class="chead">
+    <p class="crumb">People and firms <span aria-hidden="true">·</span> 31 of 37 <span class="status s-remove">Could be removed</span></p>
+    <h2 id="c26-h"><span class="code">C26</span>Profile sidebar</h2>
+    <p class="note">Folds into the person version of content-primary-feature-detail (see C6).</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Leadership and contact profiles</dd></div><div><dt>Design system</dt><dd>content-primary-feature-detail</dd></div></dl>
+    
+  </header>
+  <div class="annos" aria-label="Design notes"><h3>Design notes</h3><ol><li class="t-option" data-note="c26-1"><span class="num">1</span><span class="tag">Option</span><span class="tx">If individual profile pages aren’t needed (see C6), this component can be removed too.</span></li></ol></div>
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot small"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c26.jpg" data-w="430" data-h="230" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c26.jpg" width="430" height="230" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c26-41.jpg" data-w="1010" data-h="667" aria-label="Enlarge: content-primary-feature-detail"><img src="img/proposed/c26-41.jpg" width="1010" height="667" alt="Proposed: design system (Figma): content-primary-feature-detail" loading="lazy" decoding="async"></button></div><figcaption>content-primary-feature-detail</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c25"><span>Previous</span><b>C25 Specialist contacts</b></a><a class="pn next" href="#c27"><span>Next</span><b>C27 Search results</b></a></nav>
+</section><section class="comp" id="c27" data-comp aria-labelledby="c27-h">
+  <header class="chead">
+    <p class="crumb">Search, forms and campaign <span aria-hidden="true">·</span> 32 of 37 </p>
+    <h2 id="c27-h"><span class="code">C27</span>Search results</h2>
+    <p class="note">Becomes listing-search.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Search page</dd></div><div><dt>Design system</dt><dd>listing-search</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c27.jpg" data-w="1400" data-h="1040" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c27.jpg" width="1400" height="1040" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot small"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c27-72.jpg" data-w="705" data-h="1010" aria-label="Enlarge: listing-search"><img src="img/proposed/c27-72.jpg" width="705" height="1010" alt="Proposed: design system (Figma): listing-search" loading="lazy" decoding="async"></button></div><figcaption>listing-search</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c26"><span>Previous</span><b>C26 Profile sidebar</b></a><a class="pn next" href="#c28"><span>Next</span><b>C28 Forms (HubSpot)</b></a></nav>
+</section><section class="comp" id="c28" data-comp aria-labelledby="c28-h">
+  <header class="chead">
+    <p class="crumb">Search, forms and campaign <span aria-hidden="true">·</span> 33 of 37 </p>
+    <h2 id="c28-h"><span class="code">C28</span>Forms (HubSpot)</h2>
+    <p class="note">Becomes the design system form. How closely it can match depends on how HubSpot embeds the forms.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>Contact Us, Join CLA Global, LinkedIn campaign</dd></div><div><dt>Design system</dt><dd>form</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c28.jpg" data-w="1400" data-h="878" aria-label="Enlarge: Main example"><img src="img/today/c28.jpg" width="1400" height="878" alt="Today on claglobal.com: Main example" loading="lazy" decoding="async"></button></div><figcaption>Main example</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c28b.jpg" data-w="1400" data-h="700" aria-label="Enlarge: campaign form"><img src="img/today/c28b.jpg" width="1400" height="700" alt="Today on claglobal.com: campaign form" loading="lazy" decoding="async"></button></div><figcaption>campaign form</figcaption></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/proposed/c28-62.jpg" data-w="1140" data-h="426" aria-label="Enlarge: form"><img src="img/proposed/c28-62.jpg" width="1140" height="426" alt="Proposed: design system (Figma): form" loading="lazy" decoding="async"></button></div><figcaption>form</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c27"><span>Previous</span><b>C27 Search results</b></a><a class="pn next" href="#c29"><span>Next</span><b>C29 Campaign video carousel</b></a></nav>
+</section><section class="comp" id="c29" data-comp aria-labelledby="c29-h">
+  <header class="chead">
+    <p class="crumb">Search, forms and campaign <span aria-hidden="true">·</span> 34 of 37 </p>
+    <h2 id="c29-h"><span class="code">C29</span>Campaign video carousel</h2>
+    <p class="note">Keeps its current layout, restyled with the design system play button and video player.</p>
+    <dl class="facts"><div><dt>Used on</dt><dd>LinkedIn campaign</dd></div><div><dt>Design system</dt><dd>Current layout, restyled</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>Today on claglobal.com</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/today/c29.jpg" data-w="1400" data-h="974" aria-label="Enlarge: Today on claglobal.com"><img src="img/today/c29.jpg" width="1400" height="974" alt="Today on claglobal.com" loading="lazy" decoding="async"></button></div></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>Proposed: design system (Figma)</h3><p class="empty">The current layout is kept, restyled with the design system play button and full-screen video player.</p></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c28"><span>Previous</span><b>C28 Forms (HubSpot)</b></a><a class="pn next" href="#n1"><span>Next</span><b>N1 Circle feature header</b></a></nav>
+</section><section class="comp" id="n1" data-comp aria-labelledby="n1-h">
+  <header class="chead">
+    <p class="crumb">New feature headers <span aria-hidden="true">·</span> 35 of 37 </p>
+    <h2 id="n1-h"><span class="code">N1</span>Circle feature header</h2>
+    <p class="note">A large headline beside a circle, with cut-out people breaking out of it. Shown here with two people under the reversed header, and with one person seated.</p>
+    <dl class="facts"><div><dt>Where it would go</dt><dd>Not on claglobal.com today. Would suit the homepage or a campaign page.</dd></div><div><dt>Design system</dt><dd>content-primary-feature (circle)</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>In Figma</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n1-figma.jpg" data-w="1440" data-h="800" aria-label="Enlarge: content-primary-feature (circle), CLA homepage template"><img src="img/new/n1-figma.jpg" width="1440" height="800" alt="In Figma: content-primary-feature (circle), CLA homepage template" loading="lazy" decoding="async"></button></div><figcaption>content-primary-feature (circle), CLA homepage template</figcaption></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>With CLA Global content</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n1-1.jpg" data-w="2000" data-h="1274" aria-label="Enlarge: Two people, under the reversed header"><img src="img/new/n1-1.jpg" width="2000" height="1274" alt="With CLA Global content: Two people, under the reversed header" loading="lazy" decoding="async"></button></div><figcaption>Two people, under the reversed header</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n1-2.jpg" data-w="2000" data-h="1170" aria-label="Enlarge: One person, seated"><img src="img/new/n1-2.jpg" width="2000" height="1170" alt="With CLA Global content: One person, seated" loading="lazy" decoding="async"></button></div><figcaption>One person, seated</figcaption></figure><figure class="shot tall"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n1-1-m.jpg" data-w="748" data-h="2006" aria-label="Enlarge: On a phone"><img src="img/new/n1-1-m.jpg" width="748" height="2006" alt="With CLA Global content: On a phone" loading="lazy" decoding="async"></button></div><figcaption>On a phone</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#c29"><span>Previous</span><b>C29 Campaign video carousel</b></a><a class="pn next" href="#n2"><span>Next</span><b>N2 Angled panel feature</b></a></nav>
+</section><section class="comp" id="n2" data-comp aria-labelledby="n2-h">
+  <header class="chead">
+    <p class="crumb">New feature headers <span aria-hidden="true">·</span> 36 of 37 </p>
+    <h2 id="n2-h"><span class="code">N2</span>Angled panel feature</h2>
+    <p class="note">A headline and short text beside an angled image panel, with cut-out people standing in front of it. Shown with two people and with one.</p>
+    <dl class="facts"><div><dt>Where it would go</dt><dd>Not on claglobal.com today. Would suit the homepage or Why CLA Global?</dd></div><div><dt>Design system</dt><dd>content-primary-feature (angled panel)</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>In Figma</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n2-figma.jpg" data-w="1440" data-h="800" aria-label="Enlarge: content-primary-feature (angled panel), CLA homepage template"><img src="img/new/n2-figma.jpg" width="1440" height="800" alt="In Figma: content-primary-feature (angled panel), CLA homepage template" loading="lazy" decoding="async"></button></div><figcaption>content-primary-feature (angled panel), CLA homepage template</figcaption></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>With CLA Global content</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n2-1.jpg" data-w="2000" data-h="971" aria-label="Enlarge: Two people"><img src="img/new/n2-1.jpg" width="2000" height="971" alt="With CLA Global content: Two people" loading="lazy" decoding="async"></button></div><figcaption>Two people</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n2-2.jpg" data-w="2000" data-h="971" aria-label="Enlarge: One person"><img src="img/new/n2-2.jpg" width="2000" height="971" alt="With CLA Global content: One person" loading="lazy" decoding="async"></button></div><figcaption>One person</figcaption></figure><figure class="shot tall"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n2-1-m.jpg" data-w="748" data-h="1530" aria-label="Enlarge: On a phone"><img src="img/new/n2-1-m.jpg" width="748" height="1530" alt="With CLA Global content: On a phone" loading="lazy" decoding="async"></button></div><figcaption>On a phone</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#n1"><span>Previous</span><b>N1 Circle feature header</b></a><a class="pn next" href="#n3"><span>Next</span><b>N3 Services carousel</b></a></nav>
+</section><section class="comp" id="n3" data-comp aria-labelledby="n3-h">
+  <header class="chead">
+    <p class="crumb">New feature headers <span aria-hidden="true">·</span> 37 of 37 </p>
+    <h2 id="n3-h"><span class="code">N3</span>Services carousel</h2>
+    <p class="note">A list of services beside a carousel of image cards. Choosing a service, or using the arrows, moves the cards. Shown with the four What We Do services, on the teal gradient and on cloud.</p>
+    <dl class="facts"><div><dt>Where it would go</dt><dd>Not on claglobal.com today. Would suit the homepage or What We Do.</dd></div><div><dt>Design system</dt><dd>content-vertical-carousel</dd></div></dl>
+    
+  </header>
+  
+  <div class="panes">
+    <div class="pane a"><h3><span class="dot" aria-hidden="true"></span>In Figma</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n3-figma.jpg" data-w="1440" data-h="916" aria-label="Enlarge: content-vertical-carousel, CLA homepage template (reversed)"><img src="img/new/n3-figma.jpg" width="1440" height="916" alt="In Figma: content-vertical-carousel, CLA homepage template (reversed)" loading="lazy" decoding="async"></button></div><figcaption>content-vertical-carousel, CLA homepage template (reversed)</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n3-figma-light.jpg" data-w="1080" data-h="561" aria-label="Enlarge: content-vertical-carousel (default)"><img src="img/new/n3-figma-light.jpg" width="1080" height="561" alt="In Figma: content-vertical-carousel (default)" loading="lazy" decoding="async"></button></div><figcaption>content-vertical-carousel (default)</figcaption></figure></div>
+    <div class="pane b"><h3><span class="dot" aria-hidden="true"></span>With CLA Global content</h3><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n3-1.jpg" data-w="2000" data-h="993" aria-label="Enlarge: Reversed, on the teal gradient"><img src="img/new/n3-1.jpg" width="2000" height="993" alt="With CLA Global content: Reversed, on the teal gradient" loading="lazy" decoding="async"></button></div><figcaption>Reversed, on the teal gradient</figcaption></figure><figure class="shot"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n3-2.jpg" data-w="2000" data-h="993" aria-label="Enlarge: Default, on cloud"><img src="img/new/n3-2.jpg" width="2000" height="993" alt="With CLA Global content: Default, on cloud" loading="lazy" decoding="async"></button></div><figcaption>Default, on cloud</figcaption></figure><figure class="shot tall"><div class="frame"><button type="button" class="zoom" data-zoom="img/new/n3-1-m.jpg" data-w="748" data-h="1642" aria-label="Enlarge: On a phone"><img src="img/new/n3-1-m.jpg" width="748" height="1642" alt="With CLA Global content: On a phone" loading="lazy" decoding="async"></button></div><figcaption>On a phone</figcaption></figure></div>
+  </div>
+  <nav class="pnav" aria-label="Previous and next component"><a class="pn prev" href="#n2"><span>Previous</span><b>N2 Angled panel feature</b></a><a class="pn next" href="#decisions"><span>Next</span><b>Decisions and assumptions</b></a></nav>
 </section>
-
-<main>
-<section class="cw-sec" id="layouts">
-  <div class="cw-wrap">
-    <div class="cw-head"><p class="cw-kicker">01<span>.</span></p><h2>Page layouts</h2><p>One redesign for each page type on the current site. Each one uses real content from claglobal.com and the template it maps to in the design system.</p></div>
-    <ul class="cw-cards"><li><a href="home.html"><span class="code">L1</span><b>Homepage</b><span class="d">Video hero, callouts, stats and the insights carousel</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="why-cla-global.html"><span class="code">L2</span><b>Modular landing page</b><span class="d">Why CLA Global?, plus Who We Are, Brand and Values and Members Hub</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="advisory.html"><span class="code">L3</span><b>Service page</b><span class="d">Advisory, plus Audit, Tax, Outsourcing and Assurance</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="contact.html"><span class="code">L4</span><b>Form page</b><span class="d">Contact Us and Join CLA Global</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="insights.html"><span class="code">L5</span><b>Article listing</b><span class="d">Insights, with Media using the same layout</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="article.html"><span class="code">L6</span><b>Article detail</b><span class="d">66 insight and news pages</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="leadership.html"><span class="code">L7</span><b>Team listing</b><span class="d">Leadership</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="profile.html"><span class="code">L8</span><b>Person profile</b><span class="d">78 leadership and contact profiles</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="firms.html"><span class="code">L9</span><b>Firm directory</b><span class="d">Network and alliance member firms</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="firm-detail.html"><span class="code">L10</span><b>Member firm detail</b><span class="d">60 firm pages</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="legal.html"><span class="code">L11</span><b>Legal and utility</b><span class="d">Legal, privacy, cookie and terms pages, plus the 404 page</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="search.html"><span class="code">L12</span><b>Search results</b><span class="d">The existing site search, now reachable from the header</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="campaign.html"><span class="code">L13</span><b>Campaign landing page</b><span class="d">LinkedIn campaign, with its own header and footer</span><span class="go" aria-hidden="true">→</span></a></li></ul>
-  </div>
+    <section class="comp doc" id="decisions" data-comp aria-labelledby="dec-h">
+  <header class="chead"><p class="crumb">Summary</p><h2 id="dec-h">Decisions and assumptions</h2>
+  <p class="note">Everything we need you to decide or sign off, in one place. Each row links to the component it relates to.</p></header>
+  <h3 class="dh">Questions for you</h3>
+  <table class="dt"><thead><tr><th>Ref</th><th>Component</th><th>Question</th></tr></thead><tbody><tr><td><a href="#f1">F1</a></td><td>Header</td><td>Should the Members Hub login stay a prominent button, or become a small icon as in the design system?</td></tr><tr><td><a href="#f1">F1</a></td><td>Header</td><td>Is it acceptable to keep conventional dropdown navigation rather than introduce mega navigation?</td></tr><tr><td><a href="#f1">F1</a></td><td>Header</td><td>Can the high-contrast toggle be left out?</td></tr><tr><td><a href="#f2">F2</a></td><td>Mobile navigation</td><td>Should search sit inside the mobile menu, as in the design system, or stay permanently visible in the header, as it is today?</td></tr><tr><td><a href="#f3">F3</a></td><td>Footer</td><td>Do you prefer the dark blue footer or the white one?</td></tr><tr><td><a href="#c1">C1</a></td><td>Video hero</td><td>Should the homepage keep today’s video hero with minimal styling changes, or move to a more stylised version?</td></tr><tr><td><a href="#c2">C2</a></td><td>Image banner</td><td>Are you happy with a navy image overlay and a separate white navigation?</td></tr><tr><td><a href="#c5">C5</a></td><td>Article hero</td><td>Which of the extra article features, if any, are needed?</td></tr><tr><td><a href="#c6">C6</a></td><td>Profile hero</td><td>Are individual profile pages needed? We think profile records may only support the leadership listing. If so, this component can be removed, along with C26.</td></tr></tbody></table>
+  <h3 class="dh">Assumptions</h3>
+  <ul class="dl"><li>We haven’t had a functional specification for the design system, so the mapping is based on the Figma designs. Our assumptions and the functionality we’ve left out are listed here for your sign-off.</li><li>Existing templates, content and Umbraco set-up stay as they are; no new back-end functionality is assumed.</li><li>Functionality shown in the Figma designs but not on claglobal.com today is not included unless listed as an option.</li></ul>
+  <h3 class="dh">Functionality in the Figma designs that we’re not proposing</h3>
+  <table class="dt"><thead><tr><th>Ref</th><th>Component</th><th>Not included</th></tr></thead><tbody><tr><td><a href="#f1">F1</a></td><td>Header</td><td>Mega navigation. It would be new functionality that hasn’t been requested or specified, so the full-width panel with its left-hand section list isn’t proposed.</td></tr><tr><td><a href="#f1">F1</a></td><td>Header</td><td>The extra desktop burger menu beside the logo.</td></tr><tr><td><a href="#f1">F1</a></td><td>Header</td><td>The high-contrast toggle.</td></tr><tr><td><a href="#f2">F2</a></td><td>Mobile navigation</td><td>The high-contrast toggle, Ask CLA and the account and basket icons.</td></tr><tr><td><a href="#f3">F3</a></td><td>Footer</td><td>The newsletter sign-up bar at the top of the design system footer. If it’s wanted, it would be a separate call-to-action component rather than part of the footer.</td></tr><tr><td><a href="#c1">C1</a></td><td>Video hero</td><td>White text over the moving video. It raises accessibility concerns, so the design system hero isn’t used as designed.</td></tr><tr><td><a href="#c2">C2</a></td><td>Image banner</td><td>The pause control and the share, contact, print and listen tools, which aren’t on these pages today.</td></tr><tr><td><a href="#c4">C4</a></td><td>Listing header</td><td>The search box, filters and result count. Insights and Media don’t have filtering today, so adding it would add scope.</td></tr><tr><td><a href="#c5">C5</a></td><td>Article hero</td><td>The additional CLA logo above the title.</td></tr><tr><td><a href="#c5">C5</a></td><td>Article hero</td><td>The generic ‘Article’ label.</td></tr><tr><td><a href="#c5">C5</a></td><td>Article hero</td><td>The listen, print and extra sharing tools, and the in-article navigation bar, unless you confirm any are needed.</td></tr><tr><td><a href="#c6">C6</a></td><td>Profile hero</td><td>The large image beneath the profile details. Only the upper profile section is kept.</td></tr><tr><td><a href="#c10">C10</a></td><td>Full-width image and text</td><td>Modal or pop-over behaviour. Video plays the way it does today rather than in an overlay.</td></tr><tr><td><a href="#c12">C12</a></td><td>Stats counter</td><td>Replacing the component with a static three-card layout.</td></tr></tbody></table>
+  <nav class="pnav"><a class="pn prev" href="#n3"><span>Previous</span><b>N3 Services carousel</b></a><a class="pn next" href="#overview"><span>Back to</span><b>Overview</b></a></nav>
 </section>
-
-<section class="cw-sec alt">
-  <div class="cw-wrap">
-    <div class="cw-head"><p class="cw-kicker">02<span>.</span></p><h2>Components and furniture</h2><p>The building blocks behind every page, each shown on its own with all its variants.</p></div>
-    <div class="cw-feature">
-      <a href="components.html"><span class="code">C1–C29 · N1–N3 · F1–F5</span><b>All components and variants</b><span class="d">Every component and furniture item on one page, with 78 variants and the design system module each one uses.</span><span class="go" aria-hidden="true">→</span></a>
-      <a href="components.html#n1"><span class="code">N1–N3</span><b>Feature headers from the Figma designs</b><span class="d">The circle and angled-panel headers with cut-out photography, and the services carousel, from the Figma homepage designs.</span><span class="go" aria-hidden="true">→</span></a>
-      <a href="furniture.html"><span class="code">F1–F5</span><b>Page furniture</b><span class="d">Header, menus and search, the mobile menu, the breadcrumb, the cookie banner and the footer, shown in their open states.</span><span class="go" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="cw-sec" id="notes">
-  <div class="cw-wrap cw-two">
-    <div>
-      <div class="cw-head"><p class="cw-kicker">03<span>.</span></p><h2>How to review</h2></div>
-      <ol class="cw-steps">
-        <li><b>Pick a page</b><span>Use the page picker at the top of any page, or the cards above.</span></li>
-        <li><b>Switch breakpoint</b><span><em>Desktop</em> shows 1440px; <em>Mobile</em> shows 390px.</span></li>
-        <li><b>Show modules</b><span>Turn on <em>Show design system modules</em> to label each section with its design system module.</span></li>
-        <li><b>Click around</b><span>Menus, search, the mobile menu, cards and footer links all work.</span></li>
-      </ol>
-    </div>
-    <div>
-      <div class="cw-head"><p class="cw-kicker">04<span>.</span></p><h2>Things to know</h2></div>
-      <ul class="cw-notes">
-        <li class="font"><b>Font</b><span>The design system uses <strong>Museo Sans</strong>, a licensed Adobe font. <strong>Nunito Sans</strong> stands in for it here, so letter shapes and widths differ slightly. Sizes, weights and spacing follow the design system.</span></li>
-        <li><b>Scope</b><span>The prototype keeps the current template functions and content and doesn’t assume any new back-end functionality. Items that would need back-end work are marked as phase 2.</span></li>
-        <li><b>Content</b><span>Copy, people and navigation come from claglobal.com as it is today. Long pages are shortened.</span></li>
-        <li><b>Imagery</b><span>Photos and videos load live from claglobal.com. If one can’t load, a labelled placeholder takes its place.</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="cw-foot">
-  <div class="cw-wrap cw-foot-in">
-    <img src="img/clerkswell-logo.png" alt="ClerksWell" width="110" height="60">
-    <p>Prototype prepared by ClerksWell for CLA Global.</p>
-    <p class="cw-ref">Read alongside the CLA Global design system mapping spreadsheet and visual reference document.</p>
-  </div>
-</footer>
+  </main>
+</div>
+<div class="lb" data-lb hidden role="dialog" aria-modal="true" aria-label="Enlarged image">
+  <div class="lbbar"><span data-lbcap></span><button type="button" data-lbfit aria-pressed="false">Actual size</button><button type="button" class="x" data-lbclose aria-label="Close">×</button></div>
+  <div class="lbstage" data-lbstage><div class="lbwrap" data-lbwrap><img alt="" data-lbimg></div></div>
+</div>
+<footer class="foot"><img src="img/clerkswell-logo.png" alt="ClerksWell" width="88" height="48"><span>Prepared by ClerksWell for CLA Global.</span></footer>
+<script src="js/site.js"></script>
 </body>
 </html>
