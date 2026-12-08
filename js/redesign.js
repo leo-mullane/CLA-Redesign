@@ -93,4 +93,55 @@
       m.hidden=false; m.querySelector('.x').focus();
     });
   });
+
+  // ---- F1 dropdowns open on hover (desktop), click still works for keyboard and touch
+  var canHover=window.matchMedia('(hover:hover)').matches;
+  document.querySelectorAll('.xh[data-header]').forEach(function(h){
+    var timer=null;
+    function openP(key){
+      clearTimeout(timer);
+      if(document.body.classList.contains('mobile')) return;
+      h.querySelectorAll('[data-menu]').forEach(function(b){b.setAttribute('aria-expanded',b.dataset.menu===key?'true':'false');});
+      h.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==key;});
+      var s=h.querySelector('[data-search]'); if(s) s.setAttribute('aria-expanded','false');
+      place(h);
+    }
+    function closeSoon(){
+      if(h.closest('[data-static]')) return;
+      clearTimeout(timer);
+      timer=setTimeout(function(){
+        h.querySelectorAll('[data-menu]').forEach(function(b){b.setAttribute('aria-expanded','false');});
+        h.querySelectorAll('.xdd').forEach(function(p){p.hidden=true;});
+      },180);
+    }
+    h.querySelectorAll('[data-menu]').forEach(function(btn){
+      var li=btn.parentElement, key=btn.dataset.menu, panel=h.querySelector('.xdd[data-panel="'+key+'"]');
+      li.addEventListener('mouseenter',function(){ if(canHover) openP(key); });
+      li.addEventListener('mouseleave',function(){ if(canHover) closeSoon(); });
+      if(panel){ panel.addEventListener('mouseenter',function(){clearTimeout(timer);}); panel.addEventListener('mouseleave',function(){ if(canHover) closeSoon(); }); }
+      // a click on a tab that hover has already opened keeps it open
+      btn.addEventListener('click',function(e){ if(canHover && panel && !panel.hidden && btn.dataset.hovered==='1'){ e.stopImmediatePropagation(); } btn.dataset.hovered='0'; },true);
+      li.addEventListener('mouseenter',function(){ btn.dataset.hovered='1'; });
+    });
+  });
+
+  // ---- 'Show component labels' persists across pages
+  var lab=document.getElementById('labels');
+  if(lab){
+    var on=false; try{on=localStorage.getItem('cla-labels')==='1';}catch(e){}
+    lab.checked=on; document.body.classList.toggle('labels',on);
+    lab.addEventListener('change',function(){ try{localStorage.setItem('cla-labels',lab.checked?'1':'0');}catch(e){} });
+  }
+
+  // ---- C22 Network / Alliance tabs switch the list in place
+  document.querySelectorAll('[data-xtabs]').forEach(function(sec){
+    function show(k){
+      sec.querySelectorAll('[data-xtab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.xtab===k?'true':'false');});
+      sec.querySelectorAll('[data-xpanel]').forEach(function(p){p.hidden=p.dataset.xpanel!==k;});
+      var frame=sec.closest('.mock')||document;
+      frame.querySelectorAll('[data-xtabshow]').forEach(function(s){s.hidden=s.dataset.xtabshow!==k;});
+    }
+    sec.querySelectorAll('[data-xtab]').forEach(function(b){ b.addEventListener('click',function(){show(b.dataset.xtab);}); });
+    if(location.hash==='#alliance' && sec.querySelector('[data-xpanel="alliance"]')) show('alliance');
+  });
 })();

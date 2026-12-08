@@ -43,3 +43,10 @@ Local images in `img/`: `skyline.jpg` (the homepage video's poster frame), `film
 
 ## Font limitation
 The design system specifies **Museo Sans**, a licensed Adobe font. **Nunito Sans** (Google Fonts) stands in for it, so letter shapes and widths differ slightly. To use the real font, add the CLA Adobe Fonts kit to the `<head>` of every `.html` file. The font stack in `css/styles.css` already lists `museo-sans` first.
+
+## Version 2.1 (review feedback)
+- Header dropdowns open on hover (click still works for keyboard and touch), with a tighter, redesigned panel.
+- C19, C21, C25 and C26/C27 restyled to match their Figma references; LinkedIn shown as a white "in" on a navy square.
+- L9: the Network firms / Alliance firms tabs switch the list (and the banner) in place; all 34 alliance firms from the live site are listed. `firms.html#alliance` opens on the Alliance tab.
+- L9 and L10: C2 is in Options to compare (full or reduced height).
+- The Show component labels setting is remembered across pages.

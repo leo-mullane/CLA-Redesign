@@ -46,15 +46,21 @@
 .xsrch{border-left:1px solid var(--charcoal-200);padding-left:14px;width:58px}
 .xsrch svg,.xburger svg{width:20px;height:20px}
 .xburger{display:none}
-.xdd{position:absolute;top:100%;z-index:45;width:340px;background:#fff;padding:26px 32px 30px;box-shadow:0 18px 40px rgba(30,33,51,.18);border-top:4px solid var(--riptide);clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%)}
+.xdd{position:absolute;top:100%;margin-top:-1px;z-index:45;width:360px;background:#fff;padding:0;box-shadow:0 22px 44px rgba(30,33,51,.2);border-top:4px solid var(--riptide);clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%)}
 .xdd[hidden]{display:none}
-.xdd .dh{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--riptide-s2)}
-.xdd ul{list-style:none;margin:0;padding:0}
-.xdd li a{display:flex;justify-content:space-between;align-items:center;padding:13px 0;font-size:18px;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid #e5e6e6}
-.xdd li a:hover{color:var(--riptide-s2)}
-.xdd li a svg{width:16px;height:16px;color:var(--riptide-s2)}
-.xdd .tcta{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--celadon);padding-bottom:4px}
-.xdd .tcta svg{width:14px;height:14px}
+.xdd-h{position:relative;padding:18px 28px 6px;overflow:hidden}
+.xdd-h p{margin:0;font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#1d6e70}
+.xdd-h .ddtri{top:0;right:0}
+.xdd ul{list-style:none;margin:0;padding:0 28px 6px}
+.xdd li a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;font-size:17px;font-weight:700;color:var(--navy);text-decoration:none;border-bottom:1px solid #e8e9ea;transition:color .15s}
+.xdd li:last-child a{border-bottom:0}
+.xdd li a svg{width:16px;height:16px;color:var(--riptide-s2);opacity:.5;transition:transform .2s,opacity .2s}
+.xdd li a:hover,.xdd li a:focus-visible{color:#1d6e70}
+.xdd li a:hover svg,.xdd li a:focus-visible svg{opacity:1;transform:translateX(4px)}
+.xdd .tcta{display:flex;align-items:center;gap:10px;padding:16px 28px 22px;background:var(--cloud);font-size:13px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--navy);text-decoration:none}
+.xdd .tcta span{border-bottom:2px solid var(--celadon);padding-bottom:3px}
+.xdd .tcta svg{width:14px;height:14px;transition:transform .2s}
+.xdd .tcta:hover svg{transform:translateX(4px)}
 .xh .searchp{z-index:45}
 .xh.paid{border-bottom:0}
 .xh.paid .xmain{height:96px}
@@ -568,3 +574,46 @@
 .cnote .card{padding:14px 20px;font-size:14px}
 .xf .social a{background:transparent!important;color:inherit!important;border-color:currentColor!important}
 .xteam .photo{text-decoration:none}
+
+/* ---------- v2.1: Figma-matched cards and people ---------- */
+.icards{list-style:none;margin:0;padding:0;display:grid;gap:40px 32px}
+.icards.c3{grid-template-columns:repeat(3,1fr)}
+.icard a{display:block;color:var(--charcoal);text-decoration:none}
+.icard .fig{position:relative;margin-bottom:18px}
+.icard .ph{aspect-ratio:3/2;clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%)}
+.icards.ev .ph{aspect-ratio:3/2;clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%)}
+.icard .flag{position:absolute;left:8px;top:8px;z-index:2;background:var(--celadon);color:var(--navy);font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:12px}
+.icard .ty{display:block;margin-bottom:6px;font-size:12px;font-weight:400;letter-spacing:1px;text-transform:uppercase;color:#55585c}
+.icard h3{margin:0;font-size:19px;line-height:26px;font-weight:700;color:var(--charcoal)}
+.icards.ev h3{font-size:18px;line-height:25px;font-weight:600}
+.icard a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.icard .meta{display:flex;align-items:center;margin:12px 0 0;font-size:12px;color:#6b6e72}
+.icard .meta i{display:inline-block;width:1px;height:13px;background:var(--charcoal-200);margin:0 9px}
+.xc19 h2,.xc21 h2{color:var(--charcoal)}
+@container mock (max-width:760px){ .icards.c3{grid-template-columns:1fr} }
+
+.insq{display:inline-flex;color:var(--navy)!important}
+.insq svg{width:22px;height:22px}
+.xteam .in{display:none}
+.xteam h3{font-size:19px;line-height:25px;font-weight:700}
+.xteam h3 a{color:var(--charcoal)}
+.xteam .role{margin:8px 0 6px;font-size:11px;font-weight:400;letter-spacing:1px;text-transform:uppercase;color:var(--charcoal)}
+.xteam .lines{margin:0 0 10px;font-size:12px;line-height:18px;color:#6b6e72}
+.xteam .links,.xc25 .links{display:flex;align-items:center;gap:0;margin:8px 0 0}
+.xteam .links i,.xc25 .links i{width:1px;height:16px;background:var(--charcoal-200);margin:0 10px}
+.xteam .links a,.xc25 .links a{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-size:13px;font-weight:800;text-decoration:none}
+.xteam .links .ml svg,.xc25 .links .ml svg,.xc25 .links .ph2 svg{width:18px;height:18px}
+.xc25 ul{gap:44px 40px}
+.xc25 li{grid-template-columns:80px 1fr;gap:24px}
+.xc25 li.nophoto{grid-template-columns:1fr;border-left:0;padding-left:0}
+.xc25 .photo .ph{aspect-ratio:1;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+.xc25 .eb{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#55585c;margin-bottom:4px}
+.xc25 h3{font-size:22px;line-height:28px;font-weight:600;color:var(--charcoal)}
+.xc25 .role{margin:6px 0 4px;font-size:11px;font-weight:400;letter-spacing:1px;text-transform:uppercase;color:var(--charcoal)}
+.xc25 .org{margin:0;font-size:12px;color:#6b6e72}
+.xc6 .links .insq svg{width:22px;height:22px}
+.xtabs{display:flex;gap:32px;border-bottom:1px solid var(--charcoal-200);margin-bottom:40px}
+.xtabs button{background:none;border:0;padding:0 0 14px;font:800 16px var(--font);color:var(--navy);border-bottom:4px solid transparent;margin-bottom:-1px;cursor:pointer}
+.xtabs button[aria-selected="true"]{border-bottom-color:var(--riptide);color:#1d6e70}
+.locs2[hidden]{display:none}
+.xteam h2,.xc25 h2{color:var(--charcoal)}
