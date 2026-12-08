@@ -1,9 +1,9 @@
-# CLA Global redesign: full prototype
+# CLA Global redesign: full prototype (version 2)
 
-Interactive HTML prototype of every claglobal.com page layout, component and page furniture item, redesigned with CLA's new design system (Connect mode) and using the CLA Global logo.
+Interactive HTML prototype of every claglobal.com page layout, component and page furniture item, redesigned with CLA's design system (Connect mode) and the CLA Global logo. Version 2 follows the agreed component mapping and uses the component designs prepared for internal review, including CLA Global's crossing-lines motif.
 
 ## Publishing on GitHub Pages
-1. Upload everything in this folder to the root of the repository: all the `.html` files, `css/`, `js/`, `.nojekyll` and this README. If the repository already holds the proof of concept, replace its files with these.
+1. Upload everything in this folder to the root of the repository: all the `.html` files, `css/`, `js/`, `img/`, `.nojekyll` and this README. This is the full set of files, so it can replace the repository's contents.
 2. In Settings › Pages, set Source to **Deploy from a branch**, Branch to **main** and the folder to **/ (root)**.
 3. The site will be at `https://<account>.github.io/<repo>/`.
 
@@ -21,20 +21,25 @@ Interactive HTML prototype of every claglobal.com page layout, component and pag
 | `profile.html` | L8 Person profile |
 | `firms.html` | L9 Firm directory |
 | `firm-detail.html` | L10 Member firm detail |
-| `legal.html` | L11 Legal and utility pages (shown: Privacy Policy, with in-page anchor links), plus the 404 page |
+| `legal.html` | L11 Legal and utility pages (Privacy Policy), plus the 404 page |
 | `search.html` | L12 Search results |
 | `campaign.html` | L13 Campaign landing page |
-| `components.html` | Every component (C1–C29), the new feature blocks from the Figma designs (N1–N3) and furniture item (F1–F5) with all its variants on one page. Each variant has its own anchor (e.g. `components.html#c10-2`) and is labelled with its design system module |
-| `furniture.html` | Page furniture open states: menus, search, mobile navigation, cookie banner |
+| `components.html` | Every component, in the component mapping's order and numbering (F1–F5, C1–C30, N1–N3), with its variants, mapping status and design system module. Each variant has its own anchor (e.g. `components.html#c9-2`) |
+| `furniture.html` | Page furniture open states: dropdown menus, search, mobile navigation, breadcrumb, cookie banner and footers |
 
-Every page has a page picker, a Desktop/Mobile toggle (1440px and 390px) and a "Show design system modules" toggle. Codes (L, C, N, F) match the inventory and the design system mapping spreadsheet. Content is taken from claglobal.com as it is today (long pages are excerpted), and no new back-end functionality is assumed.
+## Reviewing
+Every page has a page picker, a Desktop/Mobile toggle (1440px and 390px) and a **Show component labels** toggle. Pages that include components still awaiting a decision have an **Options to compare** button, which switches those components between their options in place (for example the C1 video hero options, the dark or white footer, and the C18 light or dark insight cards). The component library shows every option as its own variant.
+
+## What changed in version 2
+- Component numbers and names now match the component mapping.
+- F1: conventional dropdown navigation styled with the design system's menu panel blocks; the white navigation sits above every hero. F3: the design system footer without the sign-up bar, dark blue or white.
+- C1 video hero (two options), C7 campaign hero, C9 Key Highlights (Option B), C13 stats counter, C15 quote, C30 campaign video carousel, F4 breadcrumb and F5 cookie banner use the new designs.
+- C3/C4 title bands and C8 call-to-action blocks use the promo banner; C12 full-width video, C14 three-card row, C19–C22 and C24–C27 follow their new mappings.
+- CLA Global's crossing-lines motif (two lines crossing to form two shades of triangle, from today's quote module) is used where appropriate.
 
 ## Imagery
-Photos, the hero video and the YouTube video load live from claglobal.com, its video CDN and YouTube. If any of them fails to load, a labelled tinted block takes its place.
-The feature headers N1–N3 use local images in `img/cutouts/`: people cut out from the existing campaign film stills and site photos, plus cropped backgrounds and service cards. They were prepared for the prototype only; production use would need properly prepared cut-out images.
+Photos and the YouTube videos load live from claglobal.com and YouTube, and the homepage video from CLA Global's video CDN. If any of them fails to load, a labelled tinted block takes its place.
+Local images in `img/`: `skyline.jpg` (the homepage video's poster frame), `films/` (campaign film stills) and `cutouts/` (people cut out from existing campaign stills for N1–N3; production would need properly prepared images).
 
 ## Font limitation
-The design system specifies **Museo Sans**, a licensed Adobe font. **Nunito Sans** (Google Fonts) stands in for it, so letter shapes and widths differ slightly. Sizes, weights, line heights and spacing follow the design system.
-To use the real font, add the CLA Adobe Fonts kit to the `<head>` of every `.html` file, for example:
-`<link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css">`
-The font stack in `css/styles.css` already lists `museo-sans` first, so it will be used automatically once the kit is in place. The kit must allow the GitHub Pages domain.
+The design system specifies **Museo Sans**, a licensed Adobe font. **Nunito Sans** (Google Fonts) stands in for it, so letter shapes and widths differ slightly. To use the real font, add the CLA Adobe Fonts kit to the `<head>` of every `.html` file. The font stack in `css/styles.css` already lists `museo-sans` first.
