@@ -48,7 +48,7 @@
 .xburger{display:none}
 .xdd{position:absolute;top:100%;margin-top:-1px;z-index:45;width:360px;background:#fff;padding:0;box-shadow:0 22px 44px rgba(30,33,51,.2);border-top:4px solid var(--riptide);clip-path:polygon(0 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%)}
 .xdd[hidden]{display:none}
-.xdd-h{position:relative;padding:18px 28px 6px;overflow:hidden}
+.xdd-h{position:relative;min-height:58px;padding:20px 96px 4px 28px;overflow:hidden;border-bottom:1px solid #e8e9ea}
 .xdd-h p{margin:0;font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:#1d6e70}
 .xdd-h .ddtri{top:0;right:0}
 .xdd ul{list-style:none;margin:0;padding:0 28px 6px}
