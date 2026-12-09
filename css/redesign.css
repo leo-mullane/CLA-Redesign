@@ -685,6 +685,12 @@
 /* C29: form panel colour as in the design system form */
 .dform2{background:#c2eaea}
 /* C22: bordered location cards for contrast on white */
-.locs2 a{background:#fff;--c:var(--charcoal-200);border:1px solid var(--c);background:linear-gradient(to top left,transparent calc(50% - 1px),var(--c) calc(50% - .5px),var(--c) calc(50% + .5px),transparent calc(50% + 1px)) no-repeat right bottom/36px 36px,#fff}
+.locs2 a{background:#fff;--c:#8a8d91;border:1px solid var(--c);background:linear-gradient(to top left,transparent calc(50% - 1px),var(--c) calc(50% - .5px),var(--c) calc(50% + .5px),transparent calc(50% + 1px)) no-repeat right bottom/36px 36px,#fff}
 .locs2 a:hover,.locs2 a:focus-visible{--c:var(--riptide-s2);background:linear-gradient(to top left,transparent calc(50% - 1px),var(--c) calc(50% - .5px),var(--c) calc(50% + .5px),transparent calc(50% + 1px)) no-repeat right bottom/36px 36px,var(--riptide-tint)}
 .locs2 h3{color:var(--charcoal)}
+
+/* C7 / campaign pages: the paid navigation sits on the navy background, with a teal line beneath */
+.xh.paid{background:var(--navy);color:#fff;border-bottom:4px solid var(--riptide)}
+.xh.paid .logo svg{color:#fff}
+.xh.paid .xnav li>a{color:#fff}
+.xh.paid .xnav li>a:hover{color:var(--riptide)}
