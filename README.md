@@ -18,7 +18,6 @@ Interactive HTML prototype of every claglobal.com page layout, component and pag
 | `insights.html` | L5 Article listing (Insights; Media is the same) |
 | `article.html` | L6 Article detail |
 | `leadership.html` | L7 Team listing |
-| `profile.html` | L8 Person profile |
 | `firms.html` | L9 Firm directory |
 | `firm-detail.html` | L10 Member firm detail |
 | `legal.html` | L11 Legal and utility pages (Privacy Policy), plus the 404 page |
@@ -50,3 +49,9 @@ The design system specifies **Museo Sans**, a licensed Adobe font. **Nunito Sans
 - L9: the Network firms / Alliance firms tabs switch the list (and the banner) in place; all 34 alliance firms from the live site are listed. `firms.html#alliance` opens on the Alliance tab.
 - L9 and L10: C2 is in Options to compare (full or reduced height).
 - The Show component labels setting is remembered across pages.
+
+## Version 2.3 (9 Dec review)
+- C6 Profile hero is out of scope: individual profile pages aren't used on CLA Global or the demonstration site, so `profile.html` (L8) has been removed and the team grid no longer links to profiles. Delete `profile.html` from the repository.
+- C9 Key Highlights uses cards with a coloured key line, in the dark version; a light variant can be added.
+- C11 is image and text only. The videos that sat beside text (homepage, Why CLA Global?) now use C12 Full-width video with an optional heading and introduction.
+- C13 Stats counter has three options to compare: A today's layout restyled, B content-stats, C content-stats with a statement on the gradient.
