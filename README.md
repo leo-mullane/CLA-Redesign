@@ -52,6 +52,6 @@ The design system specifies **Museo Sans**, a licensed Adobe font. **Nunito Sans
 
 ## Version 2.3 (9 Dec review)
 - C6 Profile hero is out of scope: individual profile pages aren't used on CLA Global or the demonstration site, so `profile.html` (L8) has been removed and the team grid no longer links to profiles. Delete `profile.html` from the repository.
-- C9 Key Highlights uses cards with a coloured key line, in the dark version; a light variant can be added.
+- C9 Key Highlights has a third option to compare: C, cards with a coloured key line in the dark version (a light variant can be added), alongside A outlined cards and B today's layout restyled, plus D: the reversed page cards from the listing components (Connect or Digital highlight on hover).
 - C11 is image and text only. The videos that sat beside text (homepage, Why CLA Global?) now use C12 Full-width video with an optional heading and introduction.
 - C13 Stats counter has three options to compare: A today's layout restyled, B content-stats, C content-stats with a statement on the gradient.

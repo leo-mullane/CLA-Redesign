@@ -660,3 +660,19 @@
   .xc13c h2{border-right:0;padding:0 0 24px;margin:0 0 28px;border-bottom:1px solid rgba(255,255,255,.35);min-height:0;font-size:24px;line-height:32px}
 }
 .xteam .photo{display:block;margin-bottom:18px}
+
+/* C9 Option D: card-single page, reversed (Connect / Digital) */
+.xc9d{background:#25282a;color:#fff;padding-block:88px}
+.xc9d h2{color:#fff;text-align:center;font-size:44px;line-height:52px;font-weight:800;margin:0 auto 52px;max-width:800px}
+.xc9d ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
+.xc9d li{--c:rgba(255,255,255,.4);width:calc((100% - 84px)/4);min-width:220px;padding:28px 26px 48px;border:1px solid var(--c);background:linear-gradient(to top left,transparent calc(50% - 1px),var(--c) calc(50% - .5px),var(--c) calc(50% + .5px),transparent calc(50% + 1px)) no-repeat right bottom/36px 36px;clip-path:polygon(0 0,100% 0,100% calc(100% - 36px),calc(100% - 36px) 100%,0 100%);transition:border-color .15s}
+.xc9d ul.n3 li{width:calc((100% - 56px)/3);max-width:360px}
+.xc9d h3{color:#fff;font-size:19px;line-height:25px;font-weight:700;margin-bottom:12px;transition:color .15s}
+.xc9d p{margin:0;font-size:15px;line-height:1.6;color:#e2e4e6}
+.xc9d li:hover{--c:var(--celadon);border-width:2px;padding:27px 25px 47px;background-size:38px 38px}
+.xc9d li:hover h3{color:var(--celadon)}
+.xc9d.dig li:hover{--c:var(--riptide)}
+.xc9d.dig li:hover h3{color:var(--riptide)}
+.xc9d .ctr{text-align:center;margin-top:44px}
+@container mock (max-width:1100px){ .xc9d li,.xc9d ul.n3 li{width:calc((100% - 28px)/2);max-width:none} }
+@container mock (max-width:760px){ .xc9d{padding-block:56px} .xc9d h2{font-size:32px;line-height:38px;margin-bottom:32px} .xc9d li,.xc9d ul.n3 li{width:100%;min-width:0} }
