@@ -714,18 +714,24 @@
 @container mock (max-width:760px){ .xql{padding-block:56px} .xql h2{font-size:32px;line-height:38px} .xql ul{grid-template-columns:1fr;gap:14px} .xql a{min-height:84px} }
 /* N4 industry list */
 .xn4{padding-block:80px;background:#fff}
-.xn4.dark{background:#1b1e2c;color:#fff}
-.xn4 h2{font-size:44px;line-height:52px;font-weight:800;margin-bottom:40px;color:var(--charcoal)}
+.xn4.dark{background:#171926;color:#fff}
+.xn4 h2{font-size:48px;line-height:56px;font-weight:600;margin-bottom:40px;color:var(--navy)}
 .xn4.dark h2{color:#fff}
 .xn4 .g{display:grid;grid-template-columns:600px 1fr;gap:80px;align-items:start}
-.xn4 ul{list-style:none;margin:0;padding:0;border-top:1px solid #c9cbcd}
-.xn4.dark ul{border-top-color:rgba(255,255,255,.35)}
-.xn4 li{padding:18px 0;font-size:24px;line-height:32px;font-weight:300;border-bottom:1px solid #c9cbcd;color:var(--charcoal)}
-.xn4.dark li{color:#fff;border-bottom-color:rgba(255,255,255,.35)}
+.xn4 ul{list-style:none;margin:0;padding:0;border-top:2px solid #c9cbcd}
+.xn4.dark ul{border-top-color:#5b5d69}
+.xn4 li{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:17px 50px 17px 0;font-size:24px;line-height:36px;font-weight:300;border-bottom:2px solid #c9cbcd;color:#5b5d69}
+.xn4.dark li{color:#a3a5ab;border-bottom-color:#5b5d69}
+.xn4 li .ch{width:20px;height:15px;flex:none;fill:#8a8d91;transition:fill .15s}
+.xn4.dark li .ch{fill:#919297}
+.xn4 li:hover{color:var(--navy)} .xn4.dark li:hover{color:#fff}
+.xn4 li:hover .ch{fill:var(--riptide,#7dd2d3)}
 .xn4 .b{margin-top:32px}
+.xn4.dark .b .btn{background:#fff;color:var(--navy);border-color:#fff}
+.xn4.dark .b .btn:hover{background:var(--riptide,#7dd2d3);border-color:var(--riptide,#7dd2d3)}
 .xn4 .m .ph{aspect-ratio:7/5;clip-path:polygon(0 0,100% 0,100% calc(100% - 56px),calc(100% - 56px) 100%,0 100%)}
 @container mock (max-width:1100px){ .xn4 .g{grid-template-columns:1fr 1fr;gap:40px} }
-@container mock (max-width:760px){ .xn4{padding-block:56px} .xn4 h2{font-size:32px;line-height:38px} .xn4 .g{grid-template-columns:1fr} .xn4 li{font-size:20px} }
+@container mock (max-width:760px){ .xn4{padding-block:56px} .xn4 h2{font-size:32px;line-height:38px} .xn4 .g{grid-template-columns:1fr} .xn4 li{font-size:20px;padding-right:8px} }
 /* N5 CTA ribbon */
 .xn5{color:#fff;position:relative}
 .xn5.gradient{background:linear-gradient(90deg,#2e334e 0%,#2b5a6a 55%,#2f8f91 100%)}
