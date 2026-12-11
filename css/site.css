@@ -246,3 +246,32 @@ main:focus,main:focus-visible{outline:none}
   .pin{width:20px;height:20px;font-size:11px}
 }
 @media (max-width:440px){.brand{display:none}.top{padding:0 8px}}
+/* Status set (8 December revision) */
+.status.s-direct{background:#dff1ea;color:#23704f}
+.status.s-adapt{background:#e3eef8;color:#245b93}
+.status.s-decision{background:#fbefd6;color:#8a5a00}
+.status.s-out{background:#ececef;color:#4b5263}
+.stkey{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;max-width:900px}
+.stkey li{display:grid;grid-template-columns:190px 34px 1fr;align-items:center;gap:10px}
+.stkey .status{margin:0;justify-self:start}
+.stkey b{font-size:18px;color:var(--navy)}
+@media (max-width:560px){.stkey li{grid-template-columns:1fr auto}.stkey li span:last-child{grid-column:1/-1}}
+
+/* initial mock-ups */
+.shot.mock .frame{position:relative;outline:2px dashed #b9761c;outline-offset:3px}
+.mockstamp{position:absolute;right:10px;top:10px;z-index:3;background:#b9761c;color:#fff;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 9px;border-radius:4px;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.mockflag{display:inline-block;background:#fbeed9;color:#7a4b0e;border:1px solid #e3b877;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:1px 7px;border-radius:4px;font-style:normal;margin-right:4px;vertical-align:1px}
+.dt.fb{table-layout:fixed;width:100%}
+.dt.fb th:nth-child(1),.dt.fb td:nth-child(1){width:38%}
+.dt.fb th:nth-child(2),.dt.fb td:nth-child(2){width:46%}
+.dt.fb th:nth-child(3),.dt.fb td:nth-child(3){width:16%}
+.dt.fb td:nth-child(1){font-weight:600;white-space:normal}
+.dt.fb td{overflow-wrap:anywhere}
+@media (max-width:760px){
+  .dt.fb,.dt.fb tbody,.dt.fb tr,.dt.fb td{display:block;width:auto!important}
+  .dt.fb thead{display:none}
+  .dt.fb tr{border-bottom:1px solid var(--line);padding:12px 0}
+  .dt.fb td{border:0;padding:4px 0}
+  .dt.fb td:nth-child(3) a{display:inline-block;margin-right:14px}
+  .dt.fb td{overflow-wrap:normal}
+}
