@@ -952,3 +952,13 @@ html[data-opt-corners="off"] .mock :is(.xc9a li,.xc14 li,.xc9d li,.locs2 a,.xc14
 .xc15.v3 .pp .ph span{display:none}
 .xc15.v3 .who b{display:block;font-size:18px;font-weight:800;color:var(--navy)}
 .xc15.v3 .who span{font-size:15px;color:#676767}
+
+/* 14 December: landing pages (homepage, campaign) have a solid navy navigation with no divider */
+.xh.v3.navy{background:var(--navy);color:#fff;border-bottom:0}
+.xh.v3.navy .logo svg{color:#fff}
+.xh.v3.navy .xnav li>a,.xh.v3.navy .xnav li>button,.xh.v3.navy .xsrch,.xh.v3.navy .xburger{color:#fff}
+.xh.v3.navy .xnav li>a:hover,.xh.v3.navy .xnav li>button:hover,.xh.v3.navy .xnav [aria-current="page"],.xh.v3.navy .xnav [aria-expanded="true"]{color:var(--riptide)}
+.xh.v3.navy .btn-rev{border-color:#fff;color:#fff}
+.xh.paid.nodiv{border-bottom:0!important}
+.xh.v3 .xnav li>a,.xh.v3 .xnav li>button{padding-left:26px}
+.xh.v3 .xnav [aria-current="page"]::after,.xh.v3 .xnav [aria-expanded="true"]::after{left:26px}
